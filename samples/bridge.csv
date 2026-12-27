@@ -1,0 +1,5 @@
+Group,"Paper","Glass","Wood","Clay"
+"North",*8,*7,6,4
+"East",*5,*9,!2,7
+"South",8,4,*6,*7
+"West",5,8,*9,*3

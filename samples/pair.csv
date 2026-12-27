@@ -1,0 +1,4 @@
+Group,"Paper","Glass","Wood"
+"North",!3,5,9
+"East",7,!6,9
+"South",8,5,*9

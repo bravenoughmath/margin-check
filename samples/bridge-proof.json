@@ -1,0 +1,71 @@
+{
+  "sample": "bridge.csv",
+  "indexing": "zero-based",
+  "margins": {
+    "rows": [25, 23, 25, 25],
+    "cols": [26, 28, 23, 21],
+    "total": 98
+  },
+  "subtraction": {
+    "rows": [0, 1],
+    "cols": [0, 1],
+    "rowSum": 48,
+    "colSum": 54,
+    "printedRows": 17,
+    "printedCols": 25,
+    "value": 2
+  },
+  "before": {
+    "r": 1,
+    "c": 2,
+    "low": {
+      "value": 2,
+      "witness": [
+        [8, 7, 6, 4],
+        [5, 9, 2, 7],
+        [8, 4, 6, 7],
+        [5, 8, 9, 3]
+      ],
+      "side": [0, 1, 4, 5, 8]
+    },
+    "high": {
+      "value": 2,
+      "witness": [
+        [8, 7, 6, 4],
+        [5, 9, 2, 7],
+        [8, 4, 6, 7],
+        [5, 8, 9, 3]
+      ],
+      "side": [2, 3, 6, 7, 8]
+    },
+    "possibilities": 1
+  },
+  "added": [
+    [0, 2]
+  ],
+  "after": {
+    "r": 1,
+    "c": 2,
+    "low": {
+      "value": 0,
+      "witness": [
+        [6, 7, 8, 4],
+        [7, 9, 0, 7],
+        [8, 4, 6, 7],
+        [5, 8, 9, 3]
+      ],
+      "side": [8]
+    },
+    "high": {
+      "value": 8,
+      "witness": [
+        [13, 8, 0, 4],
+        [0, 8, 8, 7],
+        [8, 4, 6, 7],
+        [5, 8, 9, 3]
+      ],
+      "side": [2, 3, 6, 7, 8]
+    },
+    "possibilities": 9
+  }
+}
