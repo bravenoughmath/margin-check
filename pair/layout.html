@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="__LANG__">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Margin Check · Paired releases</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+<header><div class="bar">
+<div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M2 2h17v17H2z" stroke="#097466" stroke-width="2.4"/><path d="M13 13h17v17H13z" stroke="#b16128" stroke-width="2.4"/><path d="M13 13h6v6h-6z" fill="#1d342f"/></svg> Margin Check</div>
+<div class="actions"><span id="local"></span><button id="lang" type="button"></button></div>
+</div></header>
+<main>
+<section class="intro">
+<div><p class="eyebrow" id="chapter"></p><h1 id="title"></h1><p id="dek"></p></div>
+<div class="buttons"><button id="load" class="main"></button><button id="reset"></button></div>
+</section>
+<section id="editor" hidden>
+<h2 id="inputHeading"></h2><p id="inputHelp"></p>
+<div class="inputs">
+<div><b id="la"></b><textarea aria-labelledby="la" id="csvA" rows="7" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><input aria-labelledby="la" id="fa" type="file" accept=".csv,text/csv"></div>
+<div><b id="lb"></b><textarea aria-labelledby="lb" id="csvB" rows="7" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><input aria-labelledby="lb" id="fb" type="file" accept=".csv,text/csv"></div>
+</div>
+<div class="editorBar"><label><input type="checkbox" id="same"><span id="consent"></span></label><button id="compare" class="main"></button></div>
+<div id="error" role="alert"></div>
+</section>
+<section id="work">
+<div class="stats" id="stats"></div>
+<div class="grid">
+<article class="panel">
+<div class="top"><h2 id="matrixTitle"></h2><div class="tabs" id="tabs"></div></div>
+<p class="sub" id="matrixHelp"></p>
+<div class="scroll"><table id="matrix"></table></div>
+<div id="key"></div>
+</article>
+<article class="panel summary">
+<p id="focus" class="eyebrow"></p>
+<h2 id="position"></h2>
+<div id="scales"></div>
+<p id="verdict" role="status"></p>
+<div id="formula"></div>
+</article>
+</div>
+<details id="witness"><summary id="wt"></summary><p id="witnessHelp"></p><div class="wOptions" id="wOptions"></div>
+<div id="ends"></div></details>
+<details id="proof"><summary id="pt"></summary><p id="proofHelp"></p><div id="cards"></div></details>
+</section>
+<footer><span id="note"></span><span>Margin Check &nbsp;·&nbsp; Apache-2.0 &nbsp;·&nbsp; OpenAI Codex</span></footer>
+</main>
+<script>/*SCRIPT*/</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+﻿Group,"Paper","Glass","Wood","Clay",Total
+"North",*,*,*,4,25
+"East",*,*,*,7,23
+"South",8,4,*,*,25
+"West",5,8,*,*,25
+Total,26,28,23,21,98

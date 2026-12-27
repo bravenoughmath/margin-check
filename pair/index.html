@@ -1,0 +1,828 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Margin Check · Paired releases</title>
+<style>/* SPDX-License-Identifier: Apache-2.0 */
+:root{--paper:#f5f5ef;--ink:#183831;--muted:#536a62;--line:#d5ddd5;--jade:#086c5e;--violet:#5a508e;--rust:#a34719;--pale:#fee9d8;--card:#fffefa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+button,input,textarea{font:inherit;color:inherit}
+button{border:1px solid #aebdb2;background:var(--card);border-radius:8px;cursor:pointer;padding:9px 15px;font-weight:600}
+button:hover{background:#e9efe9}
+button:disabled{cursor:default;opacity:.54}
+button:focus-visible,textarea:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #bb7627;outline-offset:3px}
+.main{background:var(--ink);color:#fff;border-color:var(--ink)}
+.main:hover{background:var(--jade)}
+header{border-bottom:1px solid var(--line)}
+.bar,main{max-width:1180px;width:92%;margin:auto}
+.bar,.brand,.actions,.top,.buttons,.editorBar,footer,.wOptions,#key{display:flex;align-items:center;gap:12px}
+.bar,.top,.editorBar,footer{justify-content:space-between}
+.bar{min-height:72px}
+.brand{font:700 23px/1 Georgia,serif;letter-spacing:-.7px}
+#lang{padding:5px 13px;background:transparent;font-size:14px}
+#local,.eyebrow{color:var(--jade);font-weight:650;font-size:12px;letter-spacing:.09em}
+#local:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#158367;margin:0 7px 1px 0}
+h1,h2,p{margin:0}
+.intro{display:flex;gap:22px;align-items:center;justify-content:space-between;padding:38px 0 26px}
+.eyebrow{text-transform:uppercase}
+h1{font:500 clamp(29px,3.4vw,46px)/1.17 Georgia,serif;letter-spacing:-.04em;margin:8px 0 10px}
+:lang(zh) h1{font-family:"Songti SC","STSong","SimSun",serif;font-weight:700;letter-spacing:0}
+#dek,.sub,details p,#inputHelp,#witnessHelp{color:var(--muted);max-width:78ch}
+.buttons,.tabs{flex-shrink:0}
+h2{font-size:20px;letter-spacing:-.02em;line-height:1.25}
+.stats,.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.stats{gap:3px 22px;margin-bottom:17px;color:var(--muted);font-size:14px}
+.stats span{display:inline-flex;align-items:baseline;gap:6px}
+.stats b{font-size:21px;color:var(--ink);font-weight:650}
+.stats b.alert{color:var(--rust)}
+.grid,.inputs,#ends{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:18px}
+.panel,details,#editor{padding:24px;border:1px solid var(--line);border-radius:15px;background:var(--card)}
+.top{flex-wrap:wrap}
+.tabs{padding:3px;border-radius:8px;background:#edf0ea;gap:2px}
+.tabs button{border:0;border-radius:6px;font-size:13px;padding:6px 13px;background:transparent}
+.tabs [aria-pressed=true],.wOptions [aria-pressed=true]{background:var(--ink);color:white}
+.sub{font-size:14px;margin:12px 0 18px;min-height:22px}
+.scroll{overflow:auto;padding:3px 2px 7px}
+table{border-collapse:separate;border-spacing:0;white-space:nowrap;width:100%;text-align:center;font-size:15px}
+th{font-weight:600;font-size:13px;color:var(--muted);background:#f0f2ec}
+th,td{padding:5px 10px;height:47px;border-bottom:1px solid #e3e7e0;min-width:49px}
+tbody th{text-align:left;background:transparent}
+th:first-child{position:sticky;left:0;z-index:1;text-align:left;background:#f0f2ec;max-width:195px;overflow:hidden;text-overflow:ellipsis}
+tbody th:first-child{background:var(--card)}
+tfoot th,.sum{font-weight:650;color:var(--ink);background:#f0f2ec}
+td:has(button){padding:4px}
+td button{min-width:41px;width:100%;border:0;padding:5px;background:#ecf0ea;color:#4a605a;font-weight:600;min-height:35px}
+td button:hover{background:#d2e5df}
+td button[aria-pressed=true],.spot{background:var(--ink);color:#fff}
+.numA,.swatchA,td button.numA{background:#d7eee7;color:#005d4e}
+.numB,.swatchB,td button.numB{background:#e9e5fa;color:#514390}
+td button[aria-pressed=true].numA,td button[aria-pressed=true].numB{box-shadow:inset 0 0 0 2px var(--ink)}
+td button.risk{box-shadow:inset 0 0 0 2px #b55b25;color:var(--rust);background:var(--pale)}
+td button.risk[aria-pressed=true]{background:var(--rust);color:white}
+#key{flex-wrap:wrap;gap:10px 17px;color:var(--muted);font-size:12px;margin-top:13px}
+#key i{display:inline-block;border:1px solid #0001;width:13px;height:13px;border-radius:3px;vertical-align:-2px;margin-right:5px}
+.swatchC{background:var(--pale);outline:1px solid var(--rust)}
+.summary h2{font-size:25px;margin:8px 0 18px;overflow-wrap:anywhere}
+.scale{margin:12px 0}
+.labels{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;color:var(--muted);gap:6px}
+.labels strong{font:600 18px/1.4 system-ui;color:var(--ink)}
+.track{position:relative;height:8px;border-radius:4px;background:#e7ebe5;margin-top:6px}
+.track span{position:absolute;top:0;bottom:0;background:var(--jade);border-radius:5px;min-width:3px}
+.scale:nth-child(2) .track span{background:var(--violet)}
+.track span.pin{width:12px;height:12px;top:-2px;border-radius:50%;transform:translateX(-50%)}
+#verdict{font-weight:650;margin-top:24px;padding:11px 14px;background:#ebf3ed;color:var(--jade);border-radius:8px}
+#verdict.warn{background:var(--pale);color:#843c17}
+#formula{margin-top:12px;color:var(--muted);font-size:14px;overflow-wrap:anywhere}
+#formula b{color:var(--ink)}
+details,#editor{margin-top:15px;padding:17px 23px}
+summary{font-weight:650;cursor:pointer}
+details p,#inputHelp{margin:14px 0}
+.inputs,#ends{grid-template-columns:repeat(2,minmax(0,1fr))}
+.inputs label,input[type=file]{width:100%}
+textarea{display:block;width:100%;resize:vertical;white-space:pre;line-height:1.45;font:14px/1.5 Consolas,monospace;border:1px solid #b7c4b9;border-radius:6px;padding:12px;min-height:166px;margin:8px 0}
+.editorBar{margin:15px 0 4px;flex-wrap:wrap}
+input[type=checkbox]{width:18px;height:18px;vertical-align:middle;margin:0 9px 3px 0;accent-color:var(--jade)}
+#error{color:var(--rust);font-weight:600}
+.wOptions{flex-wrap:wrap;gap:6px}
+.wOptions button{padding:6px 12px;font-size:13px}
+#ends{margin-top:18px}
+#ends table{margin-top:8px}
+#ends td,#ends th{height:36px;font-size:13px}
+#cards p{white-space:pre-line;font-size:14px}
+code{font:12px/1.55 Consolas,monospace;display:block;overflow-wrap:anywhere}
+.ref{border-top:1px solid var(--line);padding:15px 0}
+footer{font-size:12px;flex-wrap:wrap;color:var(--muted);padding:18px 0 35px}
+[hidden]{display:none!important}
+@media(max-width:950px){.grid{grid-template-columns:minmax(0,1fr)}.intro{align-items:start;flex-direction:column}.panel{padding:20px}.intro{padding:28px 0 20px}.buttons{gap:8px}}
+@media(max-width:680px){.inputs,#ends{grid-template-columns:minmax(0,1fr)}.panel,details,#editor{padding:15px}.bar{min-height:56px}.brand{font-size:20px}#local{display:none}#dek{font-size:14px}th,td{padding:4px 6px}.tabs button{padding:6px 10px}.stats{gap:5px 14px}.top{gap:10px}.buttons button{font-size:14px;padding:9px 11px}#ends td,#ends th{min-width:40px}#key{gap:5px 11px}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M2 2h17v17H2z" stroke="#097466" stroke-width="2.4"/><path d="M13 13h17v17H13z" stroke="#b16128" stroke-width="2.4"/><path d="M13 13h6v6h-6z" fill="#1d342f"/></svg> Margin Check</div>
+<div class="actions"><span id="local"></span><button id="lang" type="button"></button></div>
+</div></header>
+<main>
+<section class="intro">
+<div><p class="eyebrow" id="chapter"></p><h1 id="title"></h1><p id="dek"></p></div>
+<div class="buttons"><button id="load" class="main"></button><button id="reset"></button></div>
+</section>
+<section id="editor" hidden>
+<h2 id="inputHeading"></h2><p id="inputHelp"></p>
+<div class="inputs">
+<div><b id="la"></b><textarea aria-labelledby="la" id="csvA" rows="7" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><input aria-labelledby="la" id="fa" type="file" accept=".csv,text/csv"></div>
+<div><b id="lb"></b><textarea aria-labelledby="lb" id="csvB" rows="7" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><input aria-labelledby="lb" id="fb" type="file" accept=".csv,text/csv"></div>
+</div>
+<div class="editorBar"><label><input type="checkbox" id="same"><span id="consent"></span></label><button id="compare" class="main"></button></div>
+<div id="error" role="alert"></div>
+</section>
+<section id="work">
+<div class="stats" id="stats"></div>
+<div class="grid">
+<article class="panel">
+<div class="top"><h2 id="matrixTitle"></h2><div class="tabs" id="tabs"></div></div>
+<p class="sub" id="matrixHelp"></p>
+<div class="scroll"><table id="matrix"></table></div>
+<div id="key"></div>
+</article>
+<article class="panel summary">
+<p id="focus" class="eyebrow"></p>
+<h2 id="position"></h2>
+<div id="scales"></div>
+<p id="verdict" role="status"></p>
+<div id="formula"></div>
+</article>
+</div>
+<details id="witness"><summary id="wt"></summary><p id="witnessHelp"></p><div class="wOptions" id="wOptions"></div>
+<div id="ends"></div></details>
+<details id="proof"><summary id="pt"></summary><p id="proofHelp"></p><div id="cards"></div></details>
+</section>
+<footer><span id="note"></span><span>Margin Check &nbsp;·&nbsp; Apache-2.0 &nbsp;·&nbsp; OpenAI Codex</span></footer>
+</main>
+<script>"use strict";
+(()=>{
+const REF={"a":"﻿Group,\"Paper\",\"Glass\",\"Wood\",\"Clay\",Total\n\"North\",*,*,*,4,25\n\"East\",*,*,*,7,23\n\"South\",8,4,*,*,25\n\"West\",5,8,*,*,25\nTotal,26,28,23,21,98\n","b":"﻿Group,\"Paper\",\"Glass\",\"Wood\",\"Clay\",Total\n\"North\",*,*,6,4,25\n\"East\",*,*,*,7,23\n\"South\",*,4,*,*,25\n\"West\",5,8,*,*,25\nTotal,26,28,23,21,98\n","records":[{"rule":"bridge","query":"bridge subtotal cancellation","card":"bridge.md","hitCount":1,"objectId":"sha256-c9fac5cff9071a25c2375db602beb35046da7717fa45ad261e5871a3c6f1be60","receiptId":"qr_c023d79c916c47bcaf1e89d3"},{"rule":"zero","query":"cycle blocked zeros","card":"zero.md","hitCount":1,"objectId":"sha256-dd3b7e49e6353ca21fa50bc4f99a0fccd40d80dfe075c76b1d2f6b226ee4a209","receiptId":"qr_fc77e59858e84748bd14837f"},{"rule":"ceiling","query":"fixed margins ceiling","card":"ceiling.md","hitCount":1,"objectId":"sha256-d3a0c1cd711411462b22d69e9f2535a5f71dee949f0acaebbabc941dc895fe32","receiptId":"qr_5c71562880ba424eaebef306"},{"rule":"narrow","query":"narrow interval threshold","card":"narrow.md","hitCount":1,"objectId":"sha256-81a5b7c93cec3f0ff932d4dbdc9dc93446241be164b553d7764580b95531c2c6","receiptId":"qr_443cad0430b14c95addcd0fe"},{"rule":"varied","query":"alternative integer witnesses","card":"varied.md","hitCount":1,"objectId":"sha256-9be8d1c33c4c104abf391071b3fbb6a9991e1c6b81df7b6f5e7fc8032278b16c","receiptId":"qr_87b2d612fe76403b931eda96"},{"rule":"unmarked","query":"unmarked review scope","card":"unmarked.md","hitCount":1,"objectId":"sha256-4f418e588685adac93a78245e985438ec495489af4375208263644b4cd13c8bd","receiptId":"qr_72289332192546fba79ada3b"}],"pin":{"image":"margin-check.v5","sha256":"e7361d0953a64f66dc8a9d3a346e320f386bbd332350a88f17b47e046e0868ec","stateRoot":"sha256-6bd1fdce593507fe8b69059becd4a84302ccd6b20d125525f9f8961553f84f66","chunks":6,"bytes":10222,"license":"Apache-2.0"},"cards":{"bridge":"# Bridge subtotal cancellation\n\nHold the draft. Draw one point per row and column. Join a pair for every mask. If removing the protected edge disconnects its endpoints, the count is fixed. Subtract printed counts from each total. On the row endpoint's side of the split, sum the remaining row totals and subtract the remaining column totals. Internal masked counts cancel. The protected cell is the only contribution crossing the split.\n\nExample. North and East have 48 items together. Their printed cells contribute 17. Paper and Glass have 54 items, including 25 printed outside these two rows. This leaves 31 minus 29, or 2, for East Wood. Every row and column still has at least two masks.\n\nTry hiding North Wood as well. Check the full feasible range and every protected position again before considering release. A new path alone cannot certify the range.","zero":"# Cycle blocked by zeros\n\nHold the draft. If the protected edge lies on a cycle yet has a single feasible count, a structural detour exists but the required shifts do not. One direction can demand subtracting from an empty cell. The reverse direction can hit another empty cell. Nonnegative counts rule both moves out.\n\nExample. Follow the six hidden cells North Paper, North Glass, East Glass, East Wood, South Wood, South Paper. Their counts are 2, 0, 3, 4, 0, 3. Adding one to the first requires taking one from the second. Taking one from the first requires taking one from the fifth.\n\nTest an additional mask with positive slack. Recompute both endpoints. Never change a recorded zero to make a demonstration pass.","ceiling":"# Fixed margins set a ceiling\n\nStop searching for more masks in the table body. With row sum R, column sum C and grand total N, any target lies between max(0, R + C − N) and min(R, C), inclusive. The lower endpoint follows because at most N − C units of this row can be placed elsewhere. The upper endpoint follows from nonnegativity.\n\nIf even this interval contains fewer integers than requested, no selection of additional body masks can meet the target while those totals stay public. A row total of 1 allows at most 0 or 1 in any one position.\n\nConsider combining categories or withholding a margin. Either changes the publication plan. This checker requires all margins and must be rerun on a new, compatible input if groups change.","narrow":"# Narrow interval below threshold\n\nHold the draft. A protected count may admit several values yet fewer than requested. Compute the inclusive width as high minus low plus one. The interval from 2 through 3 has two possibilities, even if its endpoints are far from the nearest unmasked entry.\n\nAsk which published detail the owner can afford to lose. Try one or two extra masks and retest every protected position. Exhausting a search budget is inconclusive. Exhausting every pair rules out only repairs of size two or smaller.\n\nUse a threshold chosen before inspection. A count of possibilities is an engineering check for one table. It is not a legal standard, a probability estimate or a guarantee against linkage.","varied":"# Alternative integer witnesses\n\nKeep both endpoint tables inside the review room. Check that each has nonnegative integer entries, matches every printed number, and has exactly the published row and column sums. Read the target off both. A matching cut bounds how much it can change. Integral paths also realize every integer between the endpoints.\n\nUse each interval separately. Two targets can have large individual ranges and still move in lockstep. Their sum or difference may remain fixed. Other releases, known structural zeros, selection rules and outside information can narrow a range.\n\nFor a release review, remove the private originals, flags and witnesses. Render all masked positions identically. Have the data owner review those other sources before distribution.","unmarked":"# Unmarked review scope\n\nPause. No protected position was selected. A report with no checks is not a positive result. Ask the data owner which cells need protection and what the minimum number of possible counts should be.\n\nStart from one complete table of nonnegative integer counts. Prefix each target with ! and each supporting mask with * in the private CSV. Keep the digits following each flag. Do not append totals. All row and column sums will be calculated and treated as public.\n\nUse a different model for rounded numbers, nested totals, population restrictions, percentages or combinations of releases. There is no automatic threshold that turns this check into publication approval."},"bundle":{"bridge":"sha256-bb14669666fade37c2eb654c818abcd06760a914a2115d0d2209fff1f28c573a","zero":"sha256-1be1fd3de27fe1e775cf1e7cf32e455faf162473570e865eb21dc47150020e1d","ceiling":"sha256-187aad16e6e730de1772f48723ce71e84debcc67b2f6326b6e4326c09eb966da","narrow":"sha256-7ae89c57c210b63a83f2d22fa2ca80c811ce0ea8ab6f7c0830eebc10f7e1b0af","varied":"sha256-8ee70e221c65be45fedfa4ec822478cb1910796371adb93c1824f8905301662e","unmarked":"sha256-1be3fbbc7e3bbef855056b2673e6edaf5c365a7a2227f5786c2c778b975da849"}};
+// SPDX-License-Identifier: Apache-2.0
+// One non-negative integer table, with exact published row and column sums.
+// p = a protected position; x = a secondary mask; . = a printed count.
+const MAX_SIDE = 12;
+const MAX_COUNT = 100000000;
+
+function requireCheck(ok, code) {
+  if (!ok) throw new Error(code);
+}
+const validCount = n => Number.isSafeInteger(n) && n >= 0 && n <= MAX_COUNT;
+function checkLabels(xs, reserved) {
+  requireCheck(Array.isArray(xs) && xs.length >= 2 && xs.length <= MAX_SIDE, 'shape');
+  const seen = new Set([reserved, '合计', '总计']);
+  for (const s of xs) {
+    requireCheck(typeof s === 'string' && s.trim() === s && s.length > 0 && s.length <= 48, 'label');
+    const key = s.normalize('NFKC').trim().toLowerCase();
+    requireCheck(key.length > 0 && !/^[=+@'"\-]/u.test(key) && !/[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/u.test(key), 'label');
+    requireCheck(!seen.has(key), 'duplicate');
+    seen.add(key);
+  }
+}
+function validate(t) {
+  requireCheck(t && typeof t === 'object', 'shape');
+  checkLabels(t.rows, 'total');
+  checkLabels(t.cols, 'total');
+  const h = t.rows.length, w = t.cols.length;
+  requireCheck(Array.isArray(t.values) && Array.isArray(t.mask) && t.values.length === h && t.mask.length === h, 'shape');
+  for (let i = 0; i < h; ++i) {
+    requireCheck(Array.isArray(t.values[i]) && t.values[i].length === w, 'shape');
+    requireCheck(typeof t.mask[i] === 'string' && t.mask[i].length === w && !/[^px.]/.test(t.mask[i]), 'mask');
+    for (const v of t.values[i]) requireCheck(validCount(v), 'number');
+  }
+  return t;
+}
+function checkK(k) { requireCheck(Number.isInteger(k) && k >= 2 && k <= 50, 'threshold'); }
+function checkPos(t, r, c) {
+  requireCheck(Number.isInteger(r) && Number.isInteger(c) && r >= 0 && r < t.rows.length && c >= 0 && c < t.cols.length, 'position');
+}
+const sumLine = xs => xs.reduce((s,x) => s + x, 0);
+function totals(t) {
+  validate(t);
+  const rows = t.values.map(sumLine);
+  const cols = t.cols.map((_,j) => sumLine(t.values.map(v => v[j])));
+  return {rows, cols, total: sumLine(rows)};
+}
+function slots(t, state) {
+  const out = [];
+  for (let i = 0; i < t.rows.length; ++i)
+    for (let j = 0; j < t.cols.length; ++j)
+      if (t.mask[i][j] === state) out.push([i,j]);
+  return out;
+}
+function mark(t, positions, kind) {
+  validate(t);
+  requireCheck(['p','x','.'].includes(kind), 'mask');
+  const mask = t.mask.map(s => [...s]);
+  for (const [r,c] of positions) {
+    checkPos(t,r,c);
+    mask[r][c] = kind;
+  }
+  return {...t, mask:mask.map(a=>a.join(''))};
+}
+
+// Augment on shortest residual paths. The extra source arc enforces the
+// target's own capacity, including the zero-count case. Reverse arcs in
+// opposite directions encode one signed change, not two independent cells.
+function endpoint(t,r,c,up,total) {
+  const h = t.rows.length, w = t.cols.length;
+  const src = h+w, n = src+1, start = up ? h+c : r, dest = up ? r : h+c;
+  const orig = t.values[r][c];
+  const cap = Array.from({length:n},()=>Array(n).fill(0));
+  cap[src][start] = up ? total-orig : orig;
+  for (let i=0;i<h;++i) for (let j=0;j<w;++j) {
+    if (t.mask[i][j] === '.' || (i === r && j === c)) continue;
+    cap[i][h+j] = total - t.values[i][j];
+    cap[h+j][i] = t.values[i][j];
+  }
+  const residual = cap.map(a=>a.slice());
+  const parent = Array(n);
+  let flow = 0;
+  while (true) {
+    parent.fill(-1);
+    parent[src]=src;
+    const queue = [src];
+    for (let i=0;i<queue.length && parent[dest]<0;++i) {
+      const v=queue[i];
+      for (let z=0;z<n;++z) if (parent[z]<0 && residual[v][z]>0) {
+        parent[z]=v;
+        queue.push(z);
+      }
+    }
+    if (parent[dest]<0) break;
+    let step = Infinity;
+    for (let z=dest;z!==src;z=parent[z]) step=Math.min(step,residual[parent[z]][z]);
+    for (let z=dest;z!==src;z=parent[z]) {
+      residual[parent[z]][z]-=step;
+      residual[z][parent[z]]+=step;
+    }
+    flow+=step;
+  }
+  const witness=t.values.map((row,i)=>row.map((v,j)=>v+cap[i][h+j]-residual[i][h+j]));
+  witness[r][c] = orig + (up ? flow : -flow);
+  const side=[];
+  for (let i=0;i<n;++i) if (parent[i]>=0) side.push(i);
+  return {value:witness[r][c], witness, side};
+}
+function boundsUnchecked(t,r,c,total) {
+  const low=endpoint(t,r,c,false,total);
+  const high=endpoint(t,r,c,true,total);
+  return {r,c,low,high,possibilities:high.value-low.value+1};
+}
+function bounds(t,r,c) {
+  const {total}=totals(t);
+  checkPos(t,r,c);
+  requireCheck(t.mask[r][c]!=='.','not-masked');
+  return boundsUnchecked(t,r,c,total);
+}
+
+// Independent certificate check: compare the two whole tables and sum
+// the crossing capacities directly. No path search or residual state.
+function checkEndpoint(t,r,c,up,claim) {
+  const {total,rows,cols}=totals(t);
+  checkPos(t,r,c);
+  requireCheck(t.mask[r][c]!=='.' && typeof up==='boolean', 'certificate');
+  const h=t.rows.length, w=t.cols.length, source=h+w;
+  const inside=new Set(claim.side);
+  requireCheck(Array.isArray(claim.side) && inside.size===claim.side.length &&
+    [...inside].every(z=>Number.isInteger(z) && z>=0 && z<=source) &&
+    inside.has(source) && !inside.has(up?r:h+c),'cut');
+  const a=claim.witness;
+  requireCheck(Array.isArray(a) && a.length===h,'witness');
+  let cut=inside.has(up?h+c:r)?0:(up?total-t.values[r][c]:t.values[r][c]);
+  const newCols=Array(w).fill(0);
+  for (let i=0;i<h;++i) {
+    requireCheck(Array.isArray(a[i]) && a[i].length===w,'witness');
+    let s=0;
+    for (let j=0;j<w;++j) {
+      const v=a[i][j], orig=t.values[i][j];
+      requireCheck(Number.isSafeInteger(v) && v>=0 && v<=total,'witness');
+      s+=v; newCols[j]+=v;
+      if (t.mask[i][j]==='.') requireCheck(v===orig,'visible');
+      else if (i!==r || j!==c) {
+        if (inside.has(i) && !inside.has(h+j)) cut+=total-orig;
+        if (!inside.has(i) && inside.has(h+j)) cut+=orig;
+      }
+    }
+    requireCheck(s===rows[i],'row');
+  }
+  requireCheck(newCols.every((x,j)=>x===cols[j]),'column');
+  requireCheck(claim.value===a[r][c] && (up?claim.value-t.values[r][c]:t.values[r][c]-claim.value)===cut, 'bound');
+  return true;
+}
+function checkResult(t,b) {
+  checkEndpoint(t,b.r,b.c,false,b.low);
+  checkEndpoint(t,b.r,b.c,true,b.high);
+  requireCheck(b.possibilities===b.high.value-b.low.value+1,'count');
+  return true;
+}
+
+function audit(t,k=3) {
+  checkK(k);
+  const sums=totals(t);
+  const results=slots(t,'p').map(([r,c])=>boundsUnchecked(t,r,c,sums.total));
+  for (const b of results) checkResult(t,b);
+  const failures=results.filter(b=>b.possibilities<k);
+  const outcome=results.length===0?'unmarked':failures.some(b=>b.possibilities===1)?'exact':failures.length?'narrow':'varies';
+  return {sums,k,results,failures,outcome};
+}
+
+// Uniform breadth first search over zero, one, then two extra masks.
+// Row-major order breaks ties without looking at labels or hidden magnitudes.
+// The budget counts individual target checks; exhaustion is never a negative proof.
+function suggest(t,k=3,{budget=4000,maxAdded=2}={}) {
+  requireCheck(Number.isInteger(maxAdded) && maxAdded>=0 && maxAdded<=2 &&
+    Number.isSafeInteger(budget) && budget>=0,'budget');
+  const report=audit(t,k);
+  const candidates=slots(t,'.');
+  const f=report.failures;
+  if (!report.results.length) return {status:'unmarked',tested:0,checks:0};
+  if (!f.length) return {status:'already',added:[],tested:0,checks:0};
+  const total=report.sums.total;
+  // Even a completely hidden body cannot exceed these one-cell limits.
+  for (const {r,c} of f) {
+    const row=report.sums.rows[r], col=report.sums.cols[c];
+    if (Math.min(row,col)-Math.max(0,row+col-total)+1<k)
+      return {status:'margins',at:[r,c],tested:0,checks:0};
+  }
+  let tested=0, checks=0;
+  function tryMask(added) {
+    const changed=mark(t,added,'x');
+    for (const {r,c} of f) {
+      if (checks>=budget) return {status:'limit',tested,checks};
+      ++checks;
+      if (boundsUnchecked(changed,r,c,total).possibilities<k) {++tested; return null;}
+    }
+    ++tested;
+    // A wider mask cannot lose an old feasible table. Still verify every target.
+    const after=audit(changed,k);
+    requireCheck(after.outcome==='varies','repair');
+    return {status:'found',added,after,tested,checks};
+  }
+  if (maxAdded>=1) for (const p of candidates) {
+    const answer=tryMask([p]); if (answer) return answer;
+  }
+  if (maxAdded>=2) for (let i=0;i<candidates.length;++i) for (let j=i+1;j<candidates.length;++j) {
+    const answer=tryMask([candidates[i],candidates[j]]); if (answer) return answer;
+  }
+  return {status:'none',tested,checks,maxAdded};
+}
+
+// SPDX-License-Identifier: Apache-2.0
+
+
+// A client selects one explanation per protected count, never from a filename.
+// No row name, column name or count is included in the search.
+const ruleBook = Object.freeze({
+  bridge:'bridge subtotal cancellation',
+  zero:'cycle blocked zeros',
+  ceiling:'fixed margins ceiling',
+  narrow:'narrow interval threshold',
+  varied:'alternative integer witnesses',
+  unmarked:'unmarked review scope'
+});
+// Delete the target and find its row's component in the undirected mask graph.
+// Only public totals, mask locations and visible values enter this subtraction.
+function bridgeProof(t,sums,r,c) {
+  const h=t.rows.length, seen=new Set([r]);
+  for (const v of seen) for (let i=0;i<h;++i) {
+    for (let j=0;j<t.cols.length;++j) {
+      if (t.mask[i][j]==='.' || (i===r && j===c)) continue;
+      if (i===v) seen.add(h+j);
+      if (h+j===v) seen.add(i);
+    }
+  }
+  if (seen.has(h+c)) return null;
+  const rows=[],cols=[];
+  for (let i=0;i<h;++i) if (seen.has(i)) rows.push(i);
+  for (let j=0;j<t.cols.length;++j) if (seen.has(h+j)) cols.push(j);
+  const rowSum=rows.reduce((s,i)=>s+sums.rows[i],0);
+  const colSum=cols.reduce((s,j)=>s+sums.cols[j],0);
+  let printedRows=0,printedCols=0;
+  for (let i=0;i<h;++i) for (let j=0;j<t.cols.length;++j) {
+    if (t.mask[i][j]!=='.') continue;
+    if (seen.has(i)) printedRows+=t.values[i][j];
+    if (seen.has(h+j)) printedCols+=t.values[i][j];
+  }
+  const value=(rowSum-printedRows)-(colSum-printedCols);
+  return {rows,cols,rowSum,colSum,printedRows,printedCols,value};
+}
+function diagnose(t,k) {
+  const a=audit(t,k);
+  const decisions=a.results.map(b=>{
+    const {r,c,possibilities}=b;
+    const row=a.sums.rows[r],col=a.sums.cols[c];
+    const ceiling=Math.min(row,col)-Math.max(0,row+col-a.sums.total)+1;
+    let rule,proof=null;
+    if (possibilities>=k) rule='varied';
+    else if (ceiling<k) rule='ceiling';
+    else if (possibilities>1) rule='narrow';
+    else {
+      proof=bridgeProof(t,a.sums,r,c);
+      if (proof && proof.value!==b.low.value) throw new Error('subtotal');
+      rule=proof?'bridge':'zero';
+    }
+    return {r,c,rule,ceiling,proof};
+  });
+  if (!decisions.length) decisions.push({rule:'unmarked'});
+  return {...a,decisions};
+}
+function checkBinding(t,k,bundle,cell) {
+  const d=diagnose(t,k).decisions.find(d=>d.r===cell?.[0] && d.c===cell?.[1]);
+  if (!d || !bundle || bundle.rule!==d.rule || bundle.query!==ruleBook[d.rule]
+    || bundle.card!==d.rule+'.md' || bundle.hitCount!==1)
+    throw new Error('wrong-rule');
+  return true;
+}
+
+// SPDX-License-Identifier: Apache-2.0
+// Two views of the SAME fixed table. A star has no value attached to it.
+
+
+
+function ensure(ok, reason) {
+  if (!ok) throw new Error(reason);
+}
+function fields(line) {
+  // Only single-line CSV fields. A quoted label can include commas and "".
+  const token = /(?:"((?:""|[^"])*)"|([^",]*))(,|$)/y;
+  const row = [];
+  while (true) {
+    const m = token.exec(line);
+    ensure(m && row.length < MAX_SIDE + 2, 'draft-shape');
+    row.push(m[1] === undefined ? m[2] : m[1].replaceAll('""','"'));
+    if (!m[3]) return row;
+  }
+}
+function count(value, limit) {
+  ensure(/^(0|[1-9]\d{0,10})$/.test(value) && Number(value) <= limit, 'draft-number');
+  return Number(value);
+}
+const sum = xs => xs.reduce((a,b) => a+b, 0);
+async function readUpload(file) {
+  ensure(file && Number.isSafeInteger(file.size) && file.size>=0 && file.size<=65536, 'draft-size');
+  const bytes=await file.arrayBuffer();
+  ensure(bytes.byteLength===file.size,'draft-size');
+  return new TextDecoder('utf-8',{fatal:true}).decode(bytes);
+}
+function parseDraft(csv) {
+  ensure(typeof csv === 'string' && csv.length <= 65536, 'draft-size');
+  const lines = csv.replace(/^\uFEFF/, '').split(/\r\n?|\n/);
+  if (lines.at(-1)==='') lines.pop();
+  ensure(lines.length >= 4 && lines.length <= MAX_SIDE + 2, 'draft-shape');
+  const data = lines.map(fields), first = data[0], last = data.at(-1);
+  ensure(first.length >= 4 && data.every(row => row.length === first.length), 'draft-shape');
+  ensure(first[0]==='Group' && first.at(-1)==='Total' && last[0]==='Total', 'draft-header');
+  const body = data.slice(1,-1);
+  const rows = body.map(row => row[0]), cols = first.slice(1,-1);
+  const cells = body.map(row => row.slice(1,-1).map(v => v==='*' ? null : count(v,MAX_COUNT)));
+  const rowSums = body.map(row => count(row.at(-1), cols.length * MAX_COUNT));
+  const colSums = last.slice(1,-1).map(v => count(v, rows.length * MAX_COUNT));
+  const total = count(last.at(-1), rows.length * cols.length * MAX_COUNT);
+  ensure(sum(rowSums)===total && sum(colSums)===total, 'draft-totals');
+  // Validate labels, normalized duplicates and visible numbers with v1 rules.
+  validate({rows,cols,mask:rows.map(()=>'.'.repeat(cols.length)),values:cells.map(row=>row.map(v=>v??0))});
+  return {rows,cols,cells,rowSums,colSums,total};
+}
+
+function align(a,b) {
+  const remap = (x,y) => {
+    const idx = x.map(n => y.indexOf(n));
+    ensure(x.length===y.length && idx.every(i=>i>=0), 'different-labels');
+    return idx;
+  };
+  const R=remap(a.rows,b.rows), C=remap(a.cols,b.cols);
+  ensure(R.every((r,i)=>b.rowSums[r]===a.rowSums[i]) &&
+         C.every((c,j)=>b.colSums[c]===a.colSums[j]), 'different-totals');
+  return {...a,cells:R.map(r=>C.map(c=>b.cells[r][c]))};
+}
+
+function overlay(a,b) {
+  return {...a,cells:a.cells.map((row,i)=>row.map((v,j)=>{
+    const u=b.cells[i][j];
+    ensure(v===null || u===null || u===v, 'different-counts');
+    return v??u;
+  }))};
+}
+
+// Find one integral witness WITHOUT any owner's hidden counts. After printed
+// values are deducted, route each residual row sum through star edges to the
+// column demands. Reverse edges allow a previous assignment to be undone.
+function complete(d) {
+  const {rows,cols,cells,rowSums,colSums,total}=d;
+  const h=rows.length, w=cols.length, s=h+w, t=s+1;
+  const cap=Array.from({length:t+1},()=>Array(t+1).fill(0));
+  for (let i=0;i<h;i++) cap[s][i]=rowSums[i];
+  for (let j=0;j<w;j++) cap[h+j][t]=colSums[j];
+  for (let i=0;i<h;i++) for (let j=0;j<w;j++) {
+    const v=cells[i][j];
+    if (v===null) cap[i][h+j]=MAX_COUNT;
+    else {
+      cap[s][i]-=v;
+      cap[h+j][t]-=v;
+      ensure(cap[s][i]>=0 && cap[h+j][t]>=0,'overfilled');
+    }
+  }
+  while (sum(cap[s])>0) {
+    const parent=Array(t+1).fill(-1), queue=[s];
+    parent[s]=s;
+    for (const i of queue) {
+      if (parent[t]!==-1) break;
+      for (let j=0;j<=t;j++) if (cap[i][j]>0 && parent[j]===-1) {
+        queue.push(j);
+        parent[j]=i;
+      }
+    }
+    ensure(parent[t]!==-1, 'no-witness');
+    let amount=total;
+    for (let j=t;j!==s;j=parent[j]) amount=Math.min(amount,cap[parent[j]][j]);
+    for (let j=t;j!==s;j=parent[j]) {
+      cap[parent[j]][j]-=amount;
+      cap[j][parent[j]]+=amount;
+    }
+  }
+  const values=cells.map((row,i)=>row.map((v,j)=>v??cap[h+j][i]));
+  const mask=cells.map(row=>row.map(v=>v===null?'p':'.').join(''));
+  const table={rows,cols,mask,values}, check=totals(table);
+  ensure(check.total===total && check.rows.every((v,i)=>v===rowSums[i]) &&
+         check.cols.every((v,j)=>v===colSums[j]), 'witness');
+  return table;
+}
+
+function analyze(d,k) {
+  const table=complete(d);
+  const {results,decisions}=diagnose(table,k);
+  const lookup=d.rows.map(()=>Array(d.cols.length).fill(null));
+  for (const [i,b] of results.entries()) {
+    lookup[b.r][b.c]={lo:b.low.value,hi:b.high.value,n:b.possibilities,
+      rule:decisions[i].rule,proof:decisions[i].proof,certificate:b};
+  }
+  return {draft:d,table,lookup};
+}
+function compare(csvA,csvB,{sameTable=false,k=3}={}) {
+  // Matching margins alone cannot establish that two datasets are identical.
+  ensure(sameTable===true,'confirm-same-table');
+  const a=parseDraft(csvA), b=align(a,parseDraft(csvB));
+  const both=overlay(a,b);
+  const views=[a,b,both].map(d=>analyze(d,k));
+  const positions=[];
+  for (let r=0;r<a.rows.length;r++) for (let c=0;c<a.cols.length;c++) {
+    const [left,right,joint]=views.map(v=>v.lookup[r][c]);
+    if (!left && !right) continue;
+    let status;
+    if (!joint) status='printed';
+    else {
+      ensure(left && right && joint.lo>=Math.max(left.lo,right.lo) &&
+        joint.hi<=Math.min(left.hi,right.hi), 'containment');
+      status=joint.n===1 ? (left.n===1 || right.n===1 ? 'fixed' : 'newly-fixed')
+        : joint.n<k ? 'narrow' : 'varies';
+    }
+    positions.push({r,c,left,right,joint,status});
+  }
+  return {views,positions,k};
+}
+
+// SPDX-License-Identifier: Apache-2.0
+const $=id=>document.getElementById(id);
+let zh=document.documentElement.lang.startsWith('zh'), demo=true, selected, report, view=2, showEnds=0;
+const T=(en,cn)=>zh?cn:en;
+const node=(tag,txt,cls)=>{
+  const el=document.createElement(tag);
+  if (txt!==undefined) el.textContent=txt;
+  if (cls) el.className=cls;
+  return el;
+};
+const names=()=>demo?[T('Bulletin','简报'),T('Appendix','附表'),T('Together','合并')]:['A','B',T('Together','合并')];
+const station=label=>zh&&demo?({North:'北站',East:'东站',South:'南站',West:'西站',Paper:'纸张',Wood:'木料',Glass:'玻璃',Clay:'陶土'}[label]??label):label;
+const pos=(draft,r,c)=>station(draft.rows[r])+' / '+station(draft.cols[c]);
+const totalLabel=()=>T('Total','合计');
+function choice(text,active,action) {
+  const b=node('button',text);
+  b.setAttribute('aria-pressed',String(active));
+  b.onclick=action;
+  return b;
+}
+function staticCopy(){
+  $('load').hidden=!report&&!$('editor').hidden;
+  $('load').setAttribute('aria-expanded',String(!$('editor').hidden));
+  document.documentElement.lang=T('en','zh-CN');
+  document.title=T('Margin Check · Paired releases','Margin Check · 两份表一起查');
+  const labels={
+    local:T('OFFLINE · NO UPLOADS','离线运行 · 本地读取'),lang:T('简体中文','English'),
+    chapter:demo?T('Synthetic example  /  Two releases','合成案例  /  两次发布'):T('Local review  /  Two releases','本地核对  /  两次发布'),
+    title:demo?T('Two tables give away one hidden count','两张表拼出了一个隐藏数'):T('What do both releases reveal?','两份表合起来能读出什么？'),
+    dek:demo?T('The bulletin hides North Wood. The appendix hides South Paper. Both hide East Wood. See what a reader can infer from the two publications.','简报遮住了北站木料，附表遮住了南站纸张。两份都遮住了东站木料，但读者仍能算出它的数量。'):T('The comparison uses the visible counts and exact totals in your two CSVs. Each range is for one position at a time.','核对只使用两份 CSV 中的可见数值和准确合计。每个区间只说明一个位置的取值。'),
+    load:$('editor').hidden?T('Check my drafts','核对我的表'):T('Close editor','收起输入区'),
+    reset:T('Reset example','重置示例'),inputHeading:T('Compare two masked CSVs','对照两张已经遮盖的表'),
+    inputHelp:T('Use public drafts from Margin Check. The first field is Group, the last row and column are Total. Use * for every hidden count and plain whole numbers elsewhere. Up to 12 × 12, UTF-8, 64 KiB each. Do not enter unmasked originals.','可导入 Margin Check 的公开草稿。左上角为 Group，末行末列为 Total。隐藏数一律填 *，其余填非负整数。最多 12 行、12 列数据，每份限 64 KiB，使用 UTF-8。请勿填入未遮盖的原表。'),
+    la:T('A · First draft','A · 第一份草稿'),lb:T('B · Other draft','B · 第二份草稿'),
+    consent:T('Both files describe exactly the same counts, population, period and categories.','我确认两份表对应同一批原始数值，统计对象、时间和分类完全相同。'),
+    compare:T('Run comparison','开始核对'),matrixTitle:T('Published counts','可见数据'),
+    wt:T('Inspect tables at the two endpoints','查看最小值和最大值对应的整张表'),
+    witnessHelp:T('These are feasible completions. Each preserves every printed count and margin. Do not distribute them as original data.','下面展示满足可见数值和全部合计的两种可能填法。请勿把它们当成原始数据传播。'),
+    pt:T('Which Knolo rule applies?','本次判断用了哪条 Knolo 规则？'),
+    proofHelp:T('These are saved references for the selected position. The offline page computes the intervals locally. Run the CLI to replay the receipts. A receipt checks retrieval integrity. The arithmetic needs its own checks.','页面在本地计算区间，下面按所选位置显示预存的英文规则及回执编号。可用命令行重放回执，核实当时检索到了什么。数值正确性由单独的检验负责。'),
+    note:T('One fixed table only. Other releases and external information can narrow the ranges further.','只适用于同一张固定表。额外发布记录或外部信息可能进一步缩小区间。')
+  };
+  for (const [id,label] of Object.entries(labels)) $(id).textContent=label;
+}
+function grid(table,d,witness=null) {
+  table.replaceChildren();
+  const header=table.createTHead().insertRow();
+  for(const text of ['',...d.cols.map(station),totalLabel()]){
+    const th=node('th',text); th.scope='col';th.title=text;header.append(th);
+  }
+  const body=table.createTBody();
+  d.rows.forEach((label,r)=>{
+    const tr=body.insertRow(), th=node('th',station(label));
+    th.title=station(label);th.scope='row';tr.append(th);
+    d.cols.forEach((_,c)=>{
+      const td=tr.insertCell();
+      const found=report.positions.find(x=>x.r===r && x.c===c);
+      const active=found && found===selected;
+      if(witness) {
+        td.textContent=witness[r][c];
+        if(active) td.className='spot';
+        return;
+      }
+      const v=d.cells[r][c], label=v??'✳';
+      if (!found){td.textContent=label;return;}
+      const pick=choice(label,Boolean(active),()=>{
+        selected=found;showEnds=found.joint?2:found.left?0:1;
+        paint();
+        $('matrix').querySelector('[aria-pressed=true]')?.focus({preventScroll:true});
+      });
+      pick.setAttribute('aria-label',pos(d,r,c)+' · '+(v??T('hidden','已遮盖')));
+      if(view===2 && found.status==='newly-fixed') pick.className='risk';
+      if(found.status==='printed' && v!==null) pick.className=found.left?'numB':'numA';
+      td.append(pick);
+    });
+    tr.append(node('td',d.rowSums[r],'sum'));
+  });
+  const foot=table.createTFoot().insertRow();
+  foot.append(node('th',totalLabel()));
+  for (const v of [...d.colSums,d.total]) foot.append(node('td',v,'sum'));
+}
+function setStats(){
+  const p=report.positions;
+  const n=pred=>p.filter(pred).length;
+  const data=[
+    [n(x=>x.joint),T('hidden in both','两份都隐藏')],
+    [n(x=>x.status==='newly-fixed'),T('newly determined','合并后才确定')],
+    [n(x=>x.status==='fixed'),T('already determined','单份已可确定')],
+    [n(x=>x.status==='printed'),T('printed in one','有一份直接显示')]];
+  $('stats').replaceChildren();
+  for(const [i,[number,label]] of data.entries()){
+    const v=node('span');v.append(node('b',number,i===1&&number?'alert':''),node('span',label));$('stats').append(v);
+  }
+}
+function paintSummary(){
+  const {r,c,status,left,right,joint}=selected;
+  const ranges=[left,right,joint], vs=report.views;
+  $('focus').textContent=T('Selected position','选中位置');
+  $('position').textContent=pos(vs[0].draft,r,c);
+  const max=Math.max(1,...ranges.map((v,i)=>v?v.hi:vs[i].draft.cells[r][c]));
+  $('scales').replaceChildren();
+  ranges.forEach((range,i)=>{
+    const lo=range?range.lo:vs[i].draft.cells[r][c], hi=range?range.hi:lo;
+    const box=node('div',undefined,'scale'),legend=node('div',undefined,'labels');
+    const value=lo===hi?String(lo):lo+' – '+hi;
+    legend.append(node('span',names()[i]+(!range?T(' · printed',' · 已显示'):'')),node('strong',value));
+    const track=node('div',undefined,'track'),span=node('span');
+    span.style.left=lo/max*100+'%';
+    if(lo===hi)span.className='pin';
+    else span.style.width=(hi-lo)/max*100+'%';
+    if(i===2)span.style.background=joint?.n===1?'#a34719':'#183831';
+    track.append(span);box.append(legend,track);$('scales').append(box);
+  });
+  const msg=$('verdict');
+  msg.className=status==='varies'?'':'warn';
+  if(status==='newly-fixed')msg.textContent=T('Together the two drafts force a single value, ','两份合并后，只剩一个可能值 ')+joint.lo+T('.','。');
+  else if(status==='fixed')msg.textContent=T('One draft alone already forces this value.','至少有一份草稿单独就能确定这个数。');
+  else if(status==='printed')msg.textContent=T('A reader can see this number directly in one draft.','有一份表直接印出了这个数。');
+  else msg.textContent=T(joint.n+' integer values remain when the drafts are read together.','合并后，这个位置还有 '+joint.n+' 个可能的整数值。');
+  const f=$('formula');f.replaceChildren();
+  if (joint?.proof) {
+    const p=joint.proof, d=vs[0].draft;
+    const line=(idx,labels,sum,printed)=>{
+      f.append(node('div',idx.map(i=>station(labels[i])).join(' + ')+T(' remaining ',' 余量 ')+sum+' − '+printed+' = '+(sum-printed)));
+    };
+    line(p.rows,d.rows,p.rowSum,p.printedRows);
+    if(p.cols.length)line(p.cols,d.cols,p.colSum,p.printedCols);
+    f.append(node('b',(p.rowSum-p.printedRows)+' − '+(p.colSum-p.printedCols)+' = '+joint.lo));
+  } else if (joint?.n===1) {
+    f.textContent=T('A cycle of stars exists, but the nonnegative counts block both directions.','隐藏位置之间虽有循环，但两个方向都受非负约束阻挡。');
+  } else if (joint) f.textContent=T('Use the endpoint tables below to check the result. A wide interval alone cannot establish that publication is safe.','可在下方对照区间两端的表格。即使区间很宽，也不能据此决定能否发布。');
+  else f.textContent=T('For the hidden side, inspect its range separately.','可展开下方表格查看单独遮盖时的取值。');
+  if(!ranges[showEnds]) showEnds=left?0:1;
+  $('wOptions').replaceChildren();$('ends').replaceChildren();
+  ranges.forEach((v,i)=>{
+    if(!v)return;
+    $('wOptions').append(choice(names()[i],i===showEnds,()=>{showEnds=i;paintSummary();}));
+  });
+  const ends=ranges[showEnds].certificate;
+  for(const [title,entry] of [[T('Minimum','最小值'),ends.low],[T('Maximum','最大值'),ends.high]]) {
+    const div=node('div',undefined,'scroll'),table=node('table');
+    div.append(node('b',title+' · '+entry.value),table);
+    grid(table,vs[showEnds].draft,entry.witness);
+    $('ends').append(div);
+  }
+  const cards=$('cards');cards.replaceChildren();
+  for(const rule of new Set(ranges.filter(Boolean).map(v=>v.rule))) {
+    const ref=REF.records.find(x=>x.rule===rule);
+    const which=names().filter((_,i)=>ranges[i]?.rule===rule);
+    const section=node('div',undefined,'ref');
+    section.append(node('b',which.join(' / ')+' · '+ref.card),node('p',REF.cards[rule].replace(/^# /,'')),node('code',ref.receiptId),node('code',REF.bundle[rule]));
+    cards.append(section);
+  }
+  cards.append(node('code','Pack · '+REF.pin.sha256),node('code','Root · '+REF.pin.stateRoot));
+}
+function paint(){
+  staticCopy();
+  if(!report)return;
+  setStats();
+  $('tabs').replaceChildren(...names().map((name,i)=>choice(name,view===i,()=>{
+    view=i;paint();
+    $('tabs').children[i].focus({preventScroll:true});
+  })));
+  $('matrixHelp').textContent=T('Select a star or a highlighted count to compare its ranges.','点击星号或彩色数字，查看它在三种情况下的取值。');
+  grid($('matrix'),report.views[view].draft);
+  $('matrix').setAttribute('aria-label',names()[view]);
+  $('key').hidden=$('verdict').hidden=!selected;
+  $('key').replaceChildren();
+  for (const [code,label] of [['A',T('Only in ','仅见于')+names()[0]],['B',T('Only in ','仅见于')+names()[1]],['C',T('Newly determined','合并后才确定')]]) {
+    if(view!==2 && (code==='C'||(view===0)!==(code==='A')))continue;
+    const line=node('span');line.append(node('i',undefined,'swatch'+code),label);$('key').append(line);
+  }
+  $('witness').hidden=$('proof').hidden=!selected;
+  if(selected)paintSummary();
+  else {
+    for (const id of ['focus','scales','verdict','formula','cards','ends','wOptions']) $(id).replaceChildren();
+    $('verdict').className='';
+    $('position').textContent=T('All counts are printed.','两张表均已显示全部数值。');
+    $('matrixHelp').textContent=T('There are no masked positions to inspect.','没有可核对的隐藏位置。');
+  }
+}
+function problem(e){
+  const keys={
+    'confirm-same-table':T('First confirm that the two drafts describe the same table.','请先确认两份草稿确实来自同一张表。'),
+    'different-labels':T('Row or column labels differ. Only their order may change.','行名或列名不一致。可以调整顺序，但名称须完全相同。'),
+    'different-totals':T('The row or column totals differ between drafts.','两份表的行合计或列合计不一致。'),
+    'different-counts':T('A count printed in both drafts has changed.','两份表的同一可见位置出现不同数值。'),
+    'overfilled':T('Printed values exceed a total.','可见数字之和超过了合计。'),
+    'draft-totals':T('Row totals, column totals and grand total must agree.','行合计、列合计和总计不符。'),
+    'no-witness':T('Cannot find a consistent table within the supported input limits.','在允许的数值范围内，找不到满足所有约束的表。'),
+    'draft-size':T('Each file must be at most 64 KiB.','每份表不超过 64 KiB。'),
+    'draft-number':T('Expected * or a whole number. Check that every margin is present.','请用星号或非负整数，核对合计是否完整。'),
+    'duplicate':T('Check for duplicate or reserved row and column labels.','行名或列名重复，或使用了保留名称。')
+  };
+  $('error').textContent=keys[e.message]||T('Check the public CSV format, dimensions, labels and UTF-8 encoding.','请检查公开草稿的格式、行列数、名称及 UTF-8 编码。');
+}
+let reading=0;
+function discard(){
+  report=selected=null;
+  $('work').hidden=true;
+  $('error').textContent='';
+  $('witness').open=$('proof').open=false;
+  for(const id of ['matrix','stats','scales','verdict','position','formula','cards','ends','wOptions']) $(id).replaceChildren();
+}
+function runPair(isDemo){
+  discard();
+  const data=[$('csvA').value,$('csvB').value];
+  try{
+    for(const s of data)ensure(new TextEncoder().encode(s).length<=65536,'draft-size');
+    report=compare(...data,{sameTable:isDemo||$('same').checked});
+    selected=report.positions.find(p=>p.status==='newly-fixed')??
+      report.positions.find(p=>p.joint?.n===1)??report.positions.find(p=>p.joint)??report.positions[0];
+    view=showEnds=2;
+    demo=isDemo;
+    $('work').hidden=false;
+    $('editor').hidden=true;
+    paint();
+  }catch(e){discard();problem(e);$('editor').hidden=false;staticCopy();}
+}
+function resetExample(){
+  for(const f of ['fa','fb'])$(f).value='';
+  $('csvA').value=REF.a;$('csvB').value=REF.b;$('same').checked=false;
+  runPair(true);
+}
+function dirty(){
+  discard();demo=false;$('same').checked=false;staticCopy();
+}
+for(const cap of ['A','B']){
+  const edit=$('csv'+cap),picker=$('f'+cap.toLowerCase());
+  edit.oninput=()=>{picker.value='';dirty();};
+  picker.onchange=async()=>{
+    const file=picker.files[0];
+    if(!file)return;
+    dirty();edit.value='';
+    reading++;
+    for(const id of ['compare','load','reset','csvA','csvB','fa','fb','same'])$(id).disabled=true;
+    try{
+      edit.value=await readUpload(file);
+    }catch(e){problem(e);}
+    finally{
+      reading--;
+      for(const id of ['compare','load','reset','csvA','csvB','fa','fb','same'])$(id).disabled=reading>0;
+    }
+  };
+}
+$('reset').onclick=resetExample;
+$('lang').onclick=()=>{zh=!zh;paint();};
+$('load').onclick=()=>{
+  $('editor').hidden=!$('editor').hidden;
+  staticCopy();
+};
+$('compare').onclick=()=>runPair(false);
+resetExample();
+
+})();</script>
+</body>
+</html>
