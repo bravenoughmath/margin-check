@@ -1,0 +1,1010 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="color-scheme" content="light">
+<title>Margin Check</title>
+<style>/* SPDX-License-Identifier: Apache-2.0 */
+:root{--paper:#f5f6f1;--ink:#16342f;--quiet:#596e67;--line:#d8dfd8;--lite:#edf1ed;
+  --teal:#075f53;--alert:#a4371c;--mint:#b6ecd9;--peach:#ffe3d4;--white:#fff;--shadow:0 3px 8px #0e332506;
+  font:15px/1.55 "Segoe UI",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,figure,pre{margin:0}
+button,select,textarea,input{font:inherit;color:inherit}
+button,select,summary{cursor:pointer}
+button{border:0;background:transparent;padding:0}
+button,select,.load{transition:background .13s,color .13s,box-shadow .13s,opacity .13s}
+button:focus-visible,select:focus-visible,summary:focus-visible,textarea:focus-visible,input:focus-visible,.scroll:focus-visible{outline:3px solid #de762c;outline-offset:2px}
+button:disabled{cursor:default;opacity:.4}
+button:enabled:active{transform:translateY(1px)}
+button[hidden],[hidden]{display:none!important}
+h1{font-size:clamp(29px,3.2vw,42px);letter-spacing:-1.05px;line-height:1.24;font-weight:730}
+:lang(en) h1{letter-spacing:-1.7px}
+h2{font-size:18px;line-height:1.45;letter-spacing:-.25px;font-weight:680}
+h3{font-size:16px}
+p{color:var(--quiet)}
+.mono,code,pre,textarea{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-variant-numeric:tabular-nums}
+.wrap{max-width:1192px;width:calc(100% - 88px);margin:auto}
+.bar{background:#fff;border-bottom:1px solid var(--line)}
+.head,.brand,nav,.intro,.btn,.picks,.titleline,#edit-actions,.segments,.tablefoot,.review-top,.threshold,.scoreline,.rangefoot,.label-line,.dialoghead,.end,.local,#changes,.opt{display:flex;align-items:center}
+.head,.intro,.titleline,.tablefoot,.review-top,.scoreline,.rangefoot,.dialoghead{justify-content:space-between}
+.head{height:65px}
+.brand{gap:12px;font-weight:740;font-size:22px;letter-spacing:-1.05px}
+nav{gap:23px;font-size:14px;font-weight:600}
+.local{font-weight:500;font-size:13px;color:var(--quiet);gap:8px}
+.local i{height:8px;width:8px;border-radius:50%;background:#168969;box-shadow:0 0 0 4px #e6f6ee}
+.plain{font-size:14px;color:var(--quiet);font-weight:560;padding:5px 0}
+.plain:enabled:hover,.textbtn:enabled:hover{color:#007e6d;text-decoration:underline;text-underline-offset:3px}
+.lang{border:1px solid #d4dcd6;border-radius:7px;padding:3px 11px;color:var(--ink)}
+.intro{margin:32px 0 24px;gap:15px}
+.intro p{font-size:15px;margin-top:9px;max-width:850px}
+.btn{gap:9px;min-height:43px;padding:10px 18px;justify-content:center;border-radius:9px;font-size:14px;font-weight:650}
+.ink{background:var(--ink);color:#fff}
+.ink:enabled:hover{background:#0a6152}
+#custom{flex:none}
+.picks{gap:7px;flex-wrap:wrap;margin-bottom:16px}
+.picks button{display:flex;align-items:center;gap:8px;white-space:nowrap;border-radius:7px;font-size:14px;font-weight:550;color:var(--quiet);padding:8px 13px}
+.picks button .mono{color:#647d74;font-size:12px}
+.picks button:hover{background:#e8ece6}
+.picks button[aria-pressed=true]{background:#d9e9e0;color:var(--teal)}
+.picks button[aria-pressed=true] .mono{color:var(--teal)}
+.desk{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(345px,1fr);gap:18px;align-items:stretch}
+.left,.review{border-radius:17px;padding:23px 26px;min-width:0;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.left{background:var(--white);border:1px solid var(--line)}
+.titleline{gap:8px;flex-wrap:wrap}
+#edit-actions{gap:16px}
+#edit-actions .plain{font-size:13px}
+.segments{background:#edf0ec;border-radius:8px;padding:4px;gap:3px;margin:14px 0 8px}
+.segments button{flex:1;font-size:13px;font-weight:570;padding:6px 5px;color:#4e655c;border-radius:6px;line-height:1.35}
+.segments button[aria-pressed=true]{background:white;color:var(--ink);box-shadow:0 1px 4px #183e2e20}
+.segments button:enabled:hover{color:var(--teal);background:#f9fbf8}
+#tableHint{color:var(--quiet);font-size:13px;margin-bottom:13px}
+.scroll{max-width:100%;overflow:auto;max-height:452px;scrollbar-color:#bac8bf #f7f8f5}
+table{width:100%;border-collapse:separate;border-spacing:4px 4px;font-size:14px;font-variant-numeric:tabular-nums;text-align:center}
+th{font-weight:600;color:#465c55;font-size:13px;line-height:1.2;white-space:nowrap;max-width:190px;overflow:hidden;text-overflow:ellipsis}
+th[scope=col]{position:sticky;top:0;background:white;z-index:2;min-width:59px;padding:7px 6px}
+th[scope=row]{text-align:left;background:white;padding:0 12px 0 2px;min-width:64px;position:sticky;left:0;z-index:1;max-width:168px}
+th.corner{letter-spacing:.03em;color:#7b8c84}
+td{padding:0;min-width:55px;position:relative}
+td button,td.total{height:45px;line-height:1.2;background:#f1f4ef;color:#30463f;border-radius:6px;font-weight:560;white-space:nowrap;font-size:17px}
+td button{display:block;width:100%;min-width:55px;padding:0 10px;position:relative}
+td button[aria-disabled=true]{cursor:default}
+td button:enabled[aria-disabled=false]:hover{box-shadow:0 0 0 2px #5e9e8e inset}
+td button:focus-visible{outline-offset:-3px}
+td button.x,.swatch.x{background:repeating-linear-gradient(-45deg,#dce9e5,#dce9e5 4px,#ccded7 4px,#ccded7 5.5px);color:#1a5a4f}
+td button.p,.swatch.p{background:var(--peach);color:#9c321c}
+td button.p::before{position:absolute;content:"";width:7px;height:7px;background:#ca4826;border-radius:50%;top:7px;right:7px}
+td button.marked{box-shadow:0 0 0 2px #c85831 inset}
+td button.move{background:#bcf0d9;color:#164a40}
+td button.move::after{display:inline-block;content:attr(data-change);color:#155f50;font-size:11px;margin-left:5px;vertical-align:2px}
+td button.masked{background:#e5ebe7;letter-spacing:2px;font-size:14px;color:#677971}
+td.total{background:#fff;font-size:15px;font-weight:690;color:#244d42;padding:0 8px;min-width:50px}
+tfoot td.total{border-top:1px solid #cbd7ce;border-radius:0;height:39px}
+tfoot td:last-child{color:#075a4d;font-size:17px}
+#legend,#tools,#editHint,.tool,.item{display:flex;align-items:center}
+#legend,#tools{gap:6px 14px;flex-wrap:wrap}
+#legend{color:var(--quiet);font-size:12px;min-height:29px;margin:4px 0 9px}
+.swatch{height:13px;width:13px;border-radius:3px;background:#eff3ee;display:inline-block;border:1px solid #14382a14;flex:none}
+.swatch.move{background:#bcf0d9}
+.item,.tool{gap:7px}
+.editor{margin:0 0 13px}
+.tool{border-radius:6px;padding:4px 8px;color:var(--quiet);font-size:13px;font-weight:570}
+.tool[aria-pressed=true]{box-shadow:0 0 0 1.5px #487268;color:var(--ink)}
+#editHint{font-size:12px;color:var(--quiet);margin-top:8px}
+.tablefoot{margin-top:auto;gap:12px;border-top:1px solid var(--line);padding-top:14px;font-size:13px;color:var(--quiet);flex-wrap:wrap}
+.textbtn{font-weight:630;color:var(--teal);text-align:right}
+.review{background:#123c34;color:#f8fcf4;padding:25px 26px;gap:17px}
+.review select{color:#fff;border:1px solid #5d8179;background:#1c4c42;border-radius:6px;padding:5px 6px;font-weight:620;min-width:54px}
+.review-top{gap:8px;flex-wrap:wrap}
+.threshold{gap:8px;font-size:13px;color:#cde3db}
+#focus{border-top:1px solid #386054;padding-top:15px;color:#c8dcd4;font-size:13px;overflow-wrap:anywhere}
+#focus select{margin-top:8px;width:100%;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+#focus strong{display:block;font-size:15px;color:#fff;letter-spacing:.01em}
+.scoreline{justify-content:flex-start;gap:9px}
+.scoreline strong{font-size:15px;line-height:1.4;color:var(--light)}
+#summary{--light:#ffbc99}
+#summary.ok{--light:#b5efce}
+#summary.mild{--light:#ffda92}
+#summary.unset{--light:#e0eae2}
+.signal{display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:var(--light);color:var(--ink);font-weight:800;width:19px;height:19px;font-size:14px;flex:none}
+.val{margin:8px 0 12px;display:flex;align-items:baseline;gap:13px;flex-wrap:wrap}
+.val b{font-size:clamp(42px,4vw,60px);letter-spacing:-.055em;line-height:1.14;overflow-wrap:anywhere;max-width:100%;font-variant-numeric:tabular-nums;font-weight:650}
+.val b.long{font-size:30px}
+.val span{font-size:14px;color:#d3e4dc}
+.strip{display:flex;gap:4px;align-items:flex-end;margin:11px 0 6px}
+.strip i{flex:1;background:#335e52;height:13px;border-radius:3px}
+.strip i.here{background:var(--light);height:22px}
+.rangefoot{font-size:12px;color:#c1d7cf;font-variant-numeric:tabular-nums;gap:6px}
+.review p{font-size:14px;color:#d9e9e0;line-height:1.62}
+#summary p{margin-top:14px}
+#proposal{border-top:1px solid #386054;padding-top:16px;margin-top:auto}
+#proposal p{font-size:13.5px;color:#cce1d7;margin:5px 0 0;overflow-wrap:anywhere}
+#proposal .btn{background:var(--mint);color:#073f34;width:100%;font-size:15px;margin-top:14px;gap:10px}
+#proposal .btn:hover{background:#d5ffec}
+#proposal h3{font-size:15px}
+#changes{color:var(--teal);font-size:14px}
+#changes:not(:empty){padding:12px 0 0}
+#notes{display:grid;grid-template-columns:1fr 1fr;gap:18px;justify-content:stretch;margin-top:18px;align-items:start}
+details{min-width:0;background:#fff;border:1px solid var(--line);border-radius:11px;overflow:hidden}
+summary{padding:14px 18px;display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--teal);font-size:19px;line-height:1}
+details[open] summary:after{content:"−"}
+summary .mono{margin-left:auto;font-size:11.5px;color:#62786c;font-weight:500;letter-spacing:.03em}
+details>div{border-top:1px solid var(--line);padding:15px 18px 19px;overflow-wrap:anywhere;font-size:14px}
+details p+p,details p+h3,details h3+p,#instructions p,#instructions h3{margin-top:9px}
+details code{display:block;white-space:pre-wrap;font-size:12px;word-break:break-all;background:#edf4f0;padding:10px 12px;border-radius:6px;color:#295349;margin:10px 0}
+footer{display:flex;align-items:baseline;gap:20px;justify-content:space-between;font-size:12.5px;color:#52675f;margin:22px 0 28px}
+footer b{white-space:nowrap;font-weight:600}
+dialog{border:0;border-radius:17px;max-width:min(540px,calc(100% - 32px));width:100%;padding:23px 27px 26px;color:var(--ink);box-shadow:0 18px 120px #0a28212a}
+dialog::backdrop{background:#17363069;backdrop-filter:blur(3px)}
+dialog p{font-size:14px;line-height:1.65;margin:13px 0}
+.dialoghead h2{font-size:20px}
+.close{width:30px;height:30px;font-size:24px;line-height:1;color:#547169}
+.end{gap:22px;justify-content:flex-end;margin-top:14px}
+.load,.code-label{font-size:14px;display:block;margin:12px 0 8px;font-weight:600}
+.load input{font-size:13px;display:block;margin-top:6px;max-width:100%}
+textarea,pre{border:1px solid #c9d7ce;border-radius:8px;font-size:14px;line-height:1.6;padding:11px;background:#f6f8f5;width:100%;overflow:auto;resize:vertical}
+#error{color:var(--alert);margin:0;min-height:3px}
+@media(max-width:1000px){
+ .wrap{width:calc(100% - 48px)}
+ .desk{gap:14px;grid-template-columns:minmax(0,1.5fr) minmax(310px,1fr)}
+ .left,.review{padding:20px}
+ .review{gap:13px}
+ #tools{gap:6px}
+}
+@media(max-width:805px){
+ .desk,#notes{grid-template-columns:1fr}
+ .wrap{width:calc(100% - 32px);max-width:670px}
+ .intro{align-items:start;flex-wrap:wrap;margin:24px 0 17px}
+ .intro p{font-size:14px;max-width:none}
+ .picks{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+ .picks button{padding:7px;font-size:13px;white-space:normal;text-align:left}
+ .intro .btn{min-height:36px;padding:8px 13px}
+ .review{gap:15px}
+ .head{height:56px}
+ .head nav{gap:13px}
+ .local{display:none}
+ .brand{font-size:19px;gap:8px}
+ .brand svg{height:26px;width:26px}
+ #notes{gap:10px}
+ footer{flex-wrap:wrap;gap:9px}
+}
+@media(max-width:490px){
+ .wrap{width:calc(100% - 24px)}
+ .left,.review{padding:16px;border-radius:13px}
+ .intro{margin:19px 2px 13px}
+ .intro h1{font-size:26px;letter-spacing:-.65px}
+ .intro p{font-size:13.5px}
+ .picks{margin-bottom:12px}
+ .picks button{font-size:12.5px}
+ .picks button .mono{font-size:11px}
+ .left h2{font-size:16px}
+ #edit-actions{gap:11px}
+ .segments{gap:1px;padding:3px}
+ .segments button{font-size:12px;padding:7px 2px}
+ .lang{padding:3px 8px}
+ table{border-spacing:3px}
+ th{font-size:11px}
+ th[scope=row]{min-width:43px;padding-right:5px;max-width:91px}
+ th[scope=col]{padding:5px 3px;min-width:40px}
+ td,td button{min-width:37px}
+ td.total,td button{padding:0 3px;font-size:14px;height:37px}
+ td.total{min-width:36px}
+ td button.p::before{width:5px;height:5px;right:5px;top:5px}
+ td button.move::after{display:block;line-height:1.2;font-size:10px;margin:2px 0 0}
+ #tableHint,#counts,.tablefoot,.tool{font-size:12px}
+ #tools{gap:4px}
+ .tool{padding:5px 6px}
+ summary{padding:12px 13px;font-size:13px;gap:5px}
+ .tablefoot{gap:6px}
+ dialog{padding:17px}
+}
+@media print{body{visibility:hidden}body:before{display:block;visibility:visible;content:"Private review. Export and review the masked draft separately.";margin:12mm;color:black}}
+</style>
+</head>
+<body>
+  <header class="bar">
+    <div class="wrap head">
+      <div class="brand">
+        <svg width="31" height="31" viewBox="0 0 34 34" aria-hidden="true" fill="currentColor">
+          <path d="M1 1h9v9H1zm12 0h9v9h-9zm12 0h8v9h-8zM1 13h9v9H1zm0 12h9v8H1zM13 25h9v8h-9z"/>
+          <path d="M14 13h19v20h-8V22H14z" fill="#e56843"/>
+        </svg>
+        <span>Margin Check</span>
+      </div>
+      <nav>
+        <span class="local"><i></i><span data-l="local"></span></span>
+        <button id="help" class="plain" data-l="help"></button>
+        <button id="language" class="plain lang"></button>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <div><h1 data-l="heading"></h1><p data-l="sub"></p></div>
+      <button class="btn ink" id="custom"><svg width="17" height="17" viewBox="0 0 18 18" stroke="currentColor" fill="none" stroke-width="1.6" aria-hidden="true"><path d="M9 12V2m-4 4 4-4 4 4M2 11v4h14v-4"/></svg><span data-l="custom"></span></button>
+    </div>
+    <div class="picks" id="picks"></div>
+    <div class="desk">
+      <section class="left">
+        <div class="titleline"><h2 id="tableTitle"></h2><div id="edit-actions"><button class="plain" id="undo" data-l="undo"></button><button id="reset" class="plain" data-l="reset"></button></div></div>
+        <div id="views" class="segments"></div>
+        <p id="tableHint"></p>
+        <div id="tableScroll" class="scroll" tabindex="0"><table id="grid"></table></div>
+        <div id="legend"></div>
+        <div class="editor" id="editor">
+          <div id="tools"></div>
+          <div id="editHint"></div>
+        </div>
+        <div class="tablefoot">
+          <span id="counts"></span>
+          <button class="textbtn" id="export" data-l="export" disabled></button>
+        </div>
+      </section>
+      <section class="review">
+        <div class="review-top"><h2 data-l="review"></h2>
+          <label class="threshold"><span data-l="goal"></span><select id="goal"></select></label>
+        </div>
+        <div id="focus"></div>
+        <div id="summary" aria-live="polite" aria-atomic="true"></div>
+        <div id="proposal"></div>
+      </section>
+    </div>
+    <div id="changes" role="status" aria-live="polite"></div>
+    <div id="notes">
+      <details id="why">
+        <summary><span data-l="why"></span><span class="mono" id="ruleBadge"></span></summary>
+        <div id="math"></div>
+      </details>
+      <details id="verification">
+        <summary><span data-l="verification"></span><span class="mono">KNOLO / V5</span></summary>
+        <div id="knolo"></div>
+      </details>
+    </div>
+    <footer><span data-l="limit"></span><b>Margin Check &nbsp; 1.0</b></footer>
+  </main>
+  <dialog id="importDialog">
+    <div class="dialoghead"><h2 data-l="own"></h2><button class="close" data-close>×</button></div>
+    <p data-l="format"></p>
+    <label class="load"><span data-l="choose"></span><input id="file" type="file" accept=".csv,text/csv"></label>
+    <label for="csv" class="code-label" data-l="csvlabel"></label>
+    <textarea id="csv" rows="8" cols="38" spellcheck="false" autocomplete="off" autocapitalize="none"></textarea>
+    <p id="error" role="alert"></p>
+    <div class="end"><button class="plain" data-close data-l="cancel"></button><button class="btn ink" id="take" data-l="apply"></button></div>
+  </dialog>
+  <dialog id="helpDialog">
+    <div class="dialoghead"><h2 data-l="help"></h2><button class="close" data-close>×</button></div>
+    <div id="instructions"></div>
+  </dialog>
+  <dialog id="exportDialog">
+    <div class="dialoghead"><h2 data-l="export"></h2><button class="close" data-close>×</button></div>
+    <p data-l="warn"></p>
+    <pre id="preview"></pre>
+    <div class="end"><button class="plain" data-close data-l="cancel"></button><button class="btn ink" id="save" data-l="download"></button></div>
+  </dialog>
+<script>'use strict';
+(()=>{
+const REFERENCE={"records":[{"rule":"bridge","query":"bridge subtotal cancellation","card":"bridge.md","hitCount":1,"objectId":"sha256-c9fac5cff9071a25c2375db602beb35046da7717fa45ad261e5871a3c6f1be60","receiptId":"qr_c023d79c916c47bcaf1e89d3"},{"rule":"zero","query":"cycle blocked zeros","card":"zero.md","hitCount":1,"objectId":"sha256-dd3b7e49e6353ca21fa50bc4f99a0fccd40d80dfe075c76b1d2f6b226ee4a209","receiptId":"qr_fc77e59858e84748bd14837f"},{"rule":"ceiling","query":"fixed margins ceiling","card":"ceiling.md","hitCount":1,"objectId":"sha256-d3a0c1cd711411462b22d69e9f2535a5f71dee949f0acaebbabc941dc895fe32","receiptId":"qr_5c71562880ba424eaebef306"},{"rule":"narrow","query":"narrow interval threshold","card":"narrow.md","hitCount":1,"objectId":"sha256-81a5b7c93cec3f0ff932d4dbdc9dc93446241be164b553d7764580b95531c2c6","receiptId":"qr_443cad0430b14c95addcd0fe"},{"rule":"varied","query":"alternative integer witnesses","card":"varied.md","hitCount":1,"objectId":"sha256-9be8d1c33c4c104abf391071b3fbb6a9991e1c6b81df7b6f5e7fc8032278b16c","receiptId":"qr_87b2d612fe76403b931eda96"},{"rule":"unmarked","query":"unmarked review scope","card":"unmarked.md","hitCount":1,"objectId":"sha256-4f418e588685adac93a78245e985438ec495489af4375208263644b4cd13c8bd","receiptId":"qr_72289332192546fba79ada3b"}],"pin":{"image":"margin-check.v5","sha256":"e7361d0953a64f66dc8a9d3a346e320f386bbd332350a88f17b47e046e0868ec","stateRoot":"sha256-6bd1fdce593507fe8b69059becd4a84302ccd6b20d125525f9f8961553f84f66","chunks":6,"bytes":10222,"license":"Apache-2.0"},"cards":{"bridge":"# Bridge subtotal cancellation\n\nHold the draft. Draw one point per row and column. Join a pair for every mask. If removing the protected edge disconnects its endpoints, the count is fixed. Subtract printed counts from each total. On the row endpoint's side of the split, sum the remaining row totals and subtract the remaining column totals. Internal masked counts cancel. The protected cell is the only contribution crossing the split.\n\nExample. North and East have 48 items together. Their printed cells contribute 17. Paper and Glass have 54 items, including 25 printed outside these two rows. This leaves 31 minus 29, or 2, for East Wood. Every row and column still has at least two masks.\n\nTry hiding North Wood as well. Check the full feasible range and every protected position again before considering release. A new path alone cannot certify the range.","zero":"# Cycle blocked by zeros\n\nHold the draft. If the protected edge lies on a cycle yet has a single feasible count, a structural detour exists but the required shifts do not. One direction can demand subtracting from an empty cell. The reverse direction can hit another empty cell. Nonnegative counts rule both moves out.\n\nExample. Follow the six hidden cells North Paper, North Glass, East Glass, East Wood, South Wood, South Paper. Their counts are 2, 0, 3, 4, 0, 3. Adding one to the first requires taking one from the second. Taking one from the first requires taking one from the fifth.\n\nTest an additional mask with positive slack. Recompute both endpoints. Never change a recorded zero to make a demonstration pass.","ceiling":"# Fixed margins set a ceiling\n\nStop searching for more masks in the table body. With row sum R, column sum C and grand total N, any target lies between max(0, R + C − N) and min(R, C), inclusive. The lower endpoint follows because at most N − C units of this row can be placed elsewhere. The upper endpoint follows from nonnegativity.\n\nIf even this interval contains fewer integers than requested, no selection of additional body masks can meet the target while those totals stay public. A row total of 1 allows at most 0 or 1 in any one position.\n\nConsider combining categories or withholding a margin. Either changes the publication plan. This checker requires all margins and must be rerun on a new, compatible input if groups change.","narrow":"# Narrow interval below threshold\n\nHold the draft. A protected count may admit several values yet fewer than requested. Compute the inclusive width as high minus low plus one. The interval from 2 through 3 has two possibilities, even if its endpoints are far from the nearest unmasked entry.\n\nAsk which published detail the owner can afford to lose. Try one or two extra masks and retest every protected position. Exhausting a search budget is inconclusive. Exhausting every pair rules out only repairs of size two or smaller.\n\nUse a threshold chosen before inspection. A count of possibilities is an engineering check for one table. It is not a legal standard, a probability estimate or a guarantee against linkage.","varied":"# Alternative integer witnesses\n\nKeep both endpoint tables inside the review room. Check that each has nonnegative integer entries, matches every printed number, and has exactly the published row and column sums. Read the target off both. A matching cut bounds how much it can change. Integral paths also realize every integer between the endpoints.\n\nUse each interval separately. Two targets can have large individual ranges and still move in lockstep. Their sum or difference may remain fixed. Other releases, known structural zeros, selection rules and outside information can narrow a range.\n\nFor a release review, remove the private originals, flags and witnesses. Render all masked positions identically. Have the data owner review those other sources before distribution.","unmarked":"# Unmarked review scope\n\nPause. No protected position was selected. A report with no checks is not a positive result. Ask the data owner which cells need protection and what the minimum number of possible counts should be.\n\nStart from one complete table of nonnegative integer counts. Prefix each target with ! and each supporting mask with * in the private CSV. Keep the digits following each flag. Do not append totals. All row and column sums will be calculated and treated as public.\n\nUse a different model for rounded numbers, nested totals, population restrictions, percentages or combinations of releases. There is no automatic threshold that turns this check into publication approval."}};
+// SPDX-License-Identifier: Apache-2.0
+// One non-negative integer table, with exact published row and column sums.
+// p = a protected position; x = a secondary mask; . = a printed count.
+const MAX_SIDE = 12;
+const MAX_COUNT = 100000000;
+
+function requireCheck(ok, code) {
+  if (!ok) throw new Error(code);
+}
+const validCount = n => Number.isSafeInteger(n) && n >= 0 && n <= MAX_COUNT;
+function checkLabels(xs, reserved) {
+  requireCheck(Array.isArray(xs) && xs.length >= 2 && xs.length <= MAX_SIDE, 'shape');
+  const seen = new Set([reserved, '合计', '总计']);
+  for (const s of xs) {
+    requireCheck(typeof s === 'string' && s.trim() === s && s.length > 0 && s.length <= 48, 'label');
+    const key = s.normalize('NFKC').trim().toLowerCase();
+    requireCheck(key.length > 0 && !/^[=+@'"\-]/u.test(key) && !/[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/u.test(key), 'label');
+    requireCheck(!seen.has(key), 'duplicate');
+    seen.add(key);
+  }
+}
+function validate(t) {
+  requireCheck(t && typeof t === 'object', 'shape');
+  checkLabels(t.rows, 'total');
+  checkLabels(t.cols, 'total');
+  const h = t.rows.length, w = t.cols.length;
+  requireCheck(Array.isArray(t.values) && Array.isArray(t.mask) && t.values.length === h && t.mask.length === h, 'shape');
+  for (let i = 0; i < h; ++i) {
+    requireCheck(Array.isArray(t.values[i]) && t.values[i].length === w, 'shape');
+    requireCheck(typeof t.mask[i] === 'string' && t.mask[i].length === w && !/[^px.]/.test(t.mask[i]), 'mask');
+    for (const v of t.values[i]) requireCheck(validCount(v), 'number');
+  }
+  return t;
+}
+function checkK(k) { requireCheck(Number.isInteger(k) && k >= 2 && k <= 50, 'threshold'); }
+function checkPos(t, r, c) {
+  requireCheck(Number.isInteger(r) && Number.isInteger(c) && r >= 0 && r < t.rows.length && c >= 0 && c < t.cols.length, 'position');
+}
+const sumLine = xs => xs.reduce((s,x) => s + x, 0);
+function totals(t) {
+  validate(t);
+  const rows = t.values.map(sumLine);
+  const cols = t.cols.map((_,j) => sumLine(t.values.map(v => v[j])));
+  return {rows, cols, total: sumLine(rows)};
+}
+function slots(t, state) {
+  const out = [];
+  for (let i = 0; i < t.rows.length; ++i)
+    for (let j = 0; j < t.cols.length; ++j)
+      if (t.mask[i][j] === state) out.push([i,j]);
+  return out;
+}
+function mark(t, positions, kind) {
+  validate(t);
+  requireCheck(['p','x','.'].includes(kind), 'mask');
+  const mask = t.mask.map(s => [...s]);
+  for (const [r,c] of positions) {
+    checkPos(t,r,c);
+    mask[r][c] = kind;
+  }
+  return {...t, mask:mask.map(a=>a.join(''))};
+}
+
+// Augment on shortest residual paths. The extra source arc enforces the
+// target's own capacity, including the zero-count case. Reverse arcs in
+// opposite directions encode one signed change, not two independent cells.
+function endpoint(t,r,c,up,total) {
+  const h = t.rows.length, w = t.cols.length;
+  const src = h+w, n = src+1, start = up ? h+c : r, dest = up ? r : h+c;
+  const orig = t.values[r][c];
+  const cap = Array.from({length:n},()=>Array(n).fill(0));
+  cap[src][start] = up ? total-orig : orig;
+  for (let i=0;i<h;++i) for (let j=0;j<w;++j) {
+    if (t.mask[i][j] === '.' || (i === r && j === c)) continue;
+    cap[i][h+j] = total - t.values[i][j];
+    cap[h+j][i] = t.values[i][j];
+  }
+  const residual = cap.map(a=>a.slice());
+  const parent = Array(n);
+  let flow = 0;
+  while (true) {
+    parent.fill(-1);
+    parent[src]=src;
+    const queue = [src];
+    for (let i=0;i<queue.length && parent[dest]<0;++i) {
+      const v=queue[i];
+      for (let z=0;z<n;++z) if (parent[z]<0 && residual[v][z]>0) {
+        parent[z]=v;
+        queue.push(z);
+      }
+    }
+    if (parent[dest]<0) break;
+    let step = Infinity;
+    for (let z=dest;z!==src;z=parent[z]) step=Math.min(step,residual[parent[z]][z]);
+    for (let z=dest;z!==src;z=parent[z]) {
+      residual[parent[z]][z]-=step;
+      residual[z][parent[z]]+=step;
+    }
+    flow+=step;
+  }
+  const witness=t.values.map((row,i)=>row.map((v,j)=>v+cap[i][h+j]-residual[i][h+j]));
+  witness[r][c] = orig + (up ? flow : -flow);
+  const side=[];
+  for (let i=0;i<n;++i) if (parent[i]>=0) side.push(i);
+  return {value:witness[r][c], witness, side};
+}
+function boundsUnchecked(t,r,c,total) {
+  const low=endpoint(t,r,c,false,total);
+  const high=endpoint(t,r,c,true,total);
+  return {r,c,low,high,possibilities:high.value-low.value+1};
+}
+function bounds(t,r,c) {
+  const {total}=totals(t);
+  checkPos(t,r,c);
+  requireCheck(t.mask[r][c]!=='.','not-masked');
+  return boundsUnchecked(t,r,c,total);
+}
+
+// Independent certificate check: compare the two whole tables and sum
+// the crossing capacities directly. No path search or residual state.
+function checkEndpoint(t,r,c,up,claim) {
+  const {total,rows,cols}=totals(t);
+  checkPos(t,r,c);
+  requireCheck(t.mask[r][c]!=='.' && typeof up==='boolean', 'certificate');
+  const h=t.rows.length, w=t.cols.length, source=h+w;
+  const inside=new Set(claim.side);
+  requireCheck(Array.isArray(claim.side) && inside.size===claim.side.length &&
+    [...inside].every(z=>Number.isInteger(z) && z>=0 && z<=source) &&
+    inside.has(source) && !inside.has(up?r:h+c),'cut');
+  const a=claim.witness;
+  requireCheck(Array.isArray(a) && a.length===h,'witness');
+  let cut=inside.has(up?h+c:r)?0:(up?total-t.values[r][c]:t.values[r][c]);
+  const newCols=Array(w).fill(0);
+  for (let i=0;i<h;++i) {
+    requireCheck(Array.isArray(a[i]) && a[i].length===w,'witness');
+    let s=0;
+    for (let j=0;j<w;++j) {
+      const v=a[i][j], orig=t.values[i][j];
+      requireCheck(Number.isSafeInteger(v) && v>=0 && v<=total,'witness');
+      s+=v; newCols[j]+=v;
+      if (t.mask[i][j]==='.') requireCheck(v===orig,'visible');
+      else if (i!==r || j!==c) {
+        if (inside.has(i) && !inside.has(h+j)) cut+=total-orig;
+        if (!inside.has(i) && inside.has(h+j)) cut+=orig;
+      }
+    }
+    requireCheck(s===rows[i],'row');
+  }
+  requireCheck(newCols.every((x,j)=>x===cols[j]),'column');
+  requireCheck(claim.value===a[r][c] && (up?claim.value-t.values[r][c]:t.values[r][c]-claim.value)===cut, 'bound');
+  return true;
+}
+function checkResult(t,b) {
+  checkEndpoint(t,b.r,b.c,false,b.low);
+  checkEndpoint(t,b.r,b.c,true,b.high);
+  requireCheck(b.possibilities===b.high.value-b.low.value+1,'count');
+  return true;
+}
+
+function audit(t,k=3) {
+  checkK(k);
+  const sums=totals(t);
+  const results=slots(t,'p').map(([r,c])=>boundsUnchecked(t,r,c,sums.total));
+  for (const b of results) checkResult(t,b);
+  const failures=results.filter(b=>b.possibilities<k);
+  const outcome=results.length===0?'unmarked':failures.some(b=>b.possibilities===1)?'exact':failures.length?'narrow':'varies';
+  return {sums,k,results,failures,outcome};
+}
+
+// Uniform breadth first search over zero, one, then two extra masks.
+// Row-major order breaks ties without looking at labels or hidden magnitudes.
+// The budget counts individual target checks; exhaustion is never a negative proof.
+function suggest(t,k=3,{budget=4000,maxAdded=2}={}) {
+  requireCheck(Number.isInteger(maxAdded) && maxAdded>=0 && maxAdded<=2 &&
+    Number.isSafeInteger(budget) && budget>=0,'budget');
+  const report=audit(t,k);
+  const candidates=slots(t,'.');
+  const f=report.failures;
+  if (!report.results.length) return {status:'unmarked',tested:0,checks:0};
+  if (!f.length) return {status:'already',added:[],tested:0,checks:0};
+  const total=report.sums.total;
+  // Even a completely hidden body cannot exceed these one-cell limits.
+  for (const {r,c} of f) {
+    const row=report.sums.rows[r], col=report.sums.cols[c];
+    if (Math.min(row,col)-Math.max(0,row+col-total)+1<k)
+      return {status:'margins',at:[r,c],tested:0,checks:0};
+  }
+  let tested=0, checks=0;
+  function tryMask(added) {
+    const changed=mark(t,added,'x');
+    for (const {r,c} of f) {
+      if (checks>=budget) return {status:'limit',tested,checks};
+      ++checks;
+      if (boundsUnchecked(changed,r,c,total).possibilities<k) {++tested; return null;}
+    }
+    ++tested;
+    // A wider mask cannot lose an old feasible table. Still verify every target.
+    const after=audit(changed,k);
+    requireCheck(after.outcome==='varies','repair');
+    return {status:'found',added,after,tested,checks};
+  }
+  if (maxAdded>=1) for (const p of candidates) {
+    const answer=tryMask([p]); if (answer) return answer;
+  }
+  if (maxAdded>=2) for (let i=0;i<candidates.length;++i) for (let j=i+1;j<candidates.length;++j) {
+    const answer=tryMask([candidates[i],candidates[j]]); if (answer) return answer;
+  }
+  return {status:'none',tested,checks,maxAdded};
+}
+
+// SPDX-License-Identifier: Apache-2.0
+
+
+// Strict, bounded authoring format. Includes the owner's original counts.
+// A public draft has '*' in place of every hidden count and is NOT an input.
+function csvRows(s) {
+  if (typeof s!=='string'||s.length>65536) throw new Error('size');
+  s=s.replace(/^\uFEFF/,'');
+  const rows=[];
+  let row=[],field='',state='start';
+  function pushField() {
+    if (row.length>MAX_SIDE) throw new Error('shape');
+    row.push(field); field=''; state='start';
+  }
+  function pushRow() {
+    if (rows.length>MAX_SIDE) throw new Error('shape');
+    pushField(); rows.push(row); row=[];
+  }
+  for (let i=0;i<s.length;++i) {
+    const c=s[i];
+    if (state==='quoted') {
+      if (c==='"') {
+        if (s[i+1]==='"') {field+='"';++i;} else state='after';
+      } else if (c==='\r'||c==='\n') throw new Error('quote');
+      else field+=c;
+    } else if (c===',') pushField();
+    else if (c==='\r'||c==='\n') {
+      if (c==='\r' && s[i+1]==='\n') ++i;
+      pushRow();
+    } else if (state==='after') throw new Error('quote');
+    else if (c==='"') {
+      if (state!=='start') throw new Error('quote');
+      state='quoted';
+    } else {
+      state='plain'; field+=c;
+    }
+  }
+  if (state==='quoted') throw new Error('quote');
+  if (state!=='start'||row.length) pushRow();
+  return rows;
+}
+function parseCSV(source) {
+  const a=csvRows(source);
+  if (!a.length || a[0].length<3 || a.some(row=>row.length!==a[0].length)) throw new Error('shape');
+  if (!['','group','分组'].includes(a[0][0].trim().toLowerCase())) throw new Error('corner');
+  const t={rows:[],cols:a[0].slice(1),mask:[],values:[]};
+  for (const row of a.slice(1)) {
+    t.rows.push(row[0]);
+    let mask='';
+    const line=[];
+    for (const token of row.slice(1)) {
+      if (!/^[!*]?(?:0|[1-9]\d{0,8})$/.test(token)) throw new Error('number');
+      const marker=token[0]==='!'?'p':token[0]==='*'?'x':'.';
+      mask+=marker;
+      line.push(Number(marker==='.'?token:token.slice(1)));
+    }
+    t.mask.push(mask);
+    t.values.push(line);
+  }
+  return validate(t);
+}
+const quoteCSV = x => '"'+String(x).replace(/"/g,'""')+'"';
+function sourceCSV(t) {
+  validate(t);
+  return [['Group',...t.cols.map(quoteCSV)],...t.rows.map((name,r)=>
+    [quoteCSV(name),...t.values[r].map((n,c)=>(t.mask[r][c]==='p'?'!':t.mask[r][c]==='x'?'*':'')+n)]
+  )].map(a=>a.join(',')).join('\n')+'\n';
+}
+function draftCSV(t,k) {
+  const {outcome,sums}=audit(t,k);
+  if (outcome!=='varies') throw new Error('blocked');
+  const out=[['Group',...t.cols.map(quoteCSV),'Total']];
+  t.values.forEach((row,i)=>out.push([quoteCSV(t.rows[i]),
+    ...row.map((v,j)=>t.mask[i][j]==='.'?v:'*'),sums.rows[i]]));
+  out.push(['Total',...sums.cols,sums.total]);
+  return '\uFEFF'+out.map(a=>a.join(',')).join('\r\n')+'\r\n';
+}
+
+// SPDX-License-Identifier: Apache-2.0
+
+
+// A client selects one explanation per protected count, never from a filename.
+// No row name, column name or count is included in the search.
+const ruleBook = Object.freeze({
+  bridge:'bridge subtotal cancellation',
+  zero:'cycle blocked zeros',
+  ceiling:'fixed margins ceiling',
+  narrow:'narrow interval threshold',
+  varied:'alternative integer witnesses',
+  unmarked:'unmarked review scope'
+});
+// Delete the target and find its row's component in the undirected mask graph.
+// Only public totals, mask locations and visible values enter this subtraction.
+function bridgeProof(t,sums,r,c) {
+  const h=t.rows.length, seen=new Set([r]);
+  for (const v of seen) for (let i=0;i<h;++i) {
+    for (let j=0;j<t.cols.length;++j) {
+      if (t.mask[i][j]==='.' || (i===r && j===c)) continue;
+      if (i===v) seen.add(h+j);
+      if (h+j===v) seen.add(i);
+    }
+  }
+  if (seen.has(h+c)) return null;
+  const rows=[],cols=[];
+  for (let i=0;i<h;++i) if (seen.has(i)) rows.push(i);
+  for (let j=0;j<t.cols.length;++j) if (seen.has(h+j)) cols.push(j);
+  const rowSum=rows.reduce((s,i)=>s+sums.rows[i],0);
+  const colSum=cols.reduce((s,j)=>s+sums.cols[j],0);
+  let printedRows=0,printedCols=0;
+  for (let i=0;i<h;++i) for (let j=0;j<t.cols.length;++j) {
+    if (t.mask[i][j]!=='.') continue;
+    if (seen.has(i)) printedRows+=t.values[i][j];
+    if (seen.has(h+j)) printedCols+=t.values[i][j];
+  }
+  const value=(rowSum-printedRows)-(colSum-printedCols);
+  return {rows,cols,rowSum,colSum,printedRows,printedCols,value};
+}
+function diagnose(t,k) {
+  const a=audit(t,k);
+  const decisions=a.results.map(b=>{
+    const {r,c,possibilities}=b;
+    const row=a.sums.rows[r],col=a.sums.cols[c];
+    const ceiling=Math.min(row,col)-Math.max(0,row+col-a.sums.total)+1;
+    let rule,proof=null;
+    if (possibilities>=k) rule='varied';
+    else if (ceiling<k) rule='ceiling';
+    else if (possibilities>1) rule='narrow';
+    else {
+      proof=bridgeProof(t,a.sums,r,c);
+      if (proof && proof.value!==b.low.value) throw new Error('subtotal');
+      rule=proof?'bridge':'zero';
+    }
+    return {r,c,rule,ceiling,proof};
+  });
+  if (!decisions.length) decisions.push({rule:'unmarked'});
+  return {...a,decisions};
+}
+function checkBinding(t,k,bundle,cell) {
+  const d=diagnose(t,k).decisions.find(d=>d.r===cell?.[0] && d.c===cell?.[1]);
+  if (!d || !bundle || bundle.rule!==d.rule || bundle.query!==ruleBook[d.rule]
+    || bundle.card!==d.rule+'.md' || bundle.hitCount!==1)
+    throw new Error('wrong-rule');
+  return true;
+}
+
+// SPDX-License-Identifier: Apache-2.0
+// Synthetic counts of objects. No real participants, customers or records.
+const examples = [
+  {
+    id:'bridge',k:3, rows:['North','East','South','West'],cols:['Paper','Glass','Wood','Clay'],
+    values:[[8,7,6,4],[5,9,2,7],[8,4,6,7],[5,8,9,3]],
+    mask:['xx..','xxp.','..xx','..xx']
+  },
+  {
+    id:'zero',k:3, rows:['North','East','South'],cols:['Paper','Glass','Wood'],
+    values:[[2,0,6],[7,3,4],[3,5,0]],
+    mask:['px.','.xx','x.x']
+  },
+  {
+    id:'pair',k:4, rows:['North','East','South'],cols:['Paper','Glass','Wood'],
+    values:[[3,5,9],[7,6,9],[8,5,9]],
+    mask:['p..','.p.','..x']
+  },
+  {
+    id:'tiny',k:3, rows:['North','East','South'],cols:['Paper','Glass','Wood'],
+    values:[[1,0,0],[5,7,8],[2,4,6]],
+    mask:['pxx','xxx','xxx']
+  }
+];
+
+// SPDX-License-Identifier: Apache-2.0
+// The browser operates completely locally. Embedded receipt metadata is a
+// read-only record of the reference run. CLI replay is separate.
+let chinese=document.documentElement.lang.startsWith('zh');
+const tr=(zh,en)=>chinese?zh:en;
+const $=id=>document.getElementById(id);
+const words={
+ local:['本机计算','Works offline'],help:['使用说明','Guide'],
+ heading:['遮住了数字，合计还会泄露吗？','Can totals give it away?'],
+ sub:['在发出统计表之前，检查别人能否从公开数字和行列合计算出你想保护的数。','Check whether someone can recover a hidden count from visible cells and exact totals.'],
+ custom:['导入或粘贴 CSV','Open or paste CSV'],undo:['撤销','Undo'],reset:['重置','Reset'],
+ review:['检查结果','Review'],goal:['至少几种取值','Min. values'],
+ export:['预览并导出遮盖表','Review masked CSV'],why:['怎么验证这个范围？','How to check the bounds'],
+ verification:['这条解释的依据','Evidence for this rule'],
+ limit:['仅检查一张整数计数表。其他报表、已知约束和遮盖规则都可能缩小取值范围。发布前仍需人工复核。','One integer table only. Other releases, known constraints or the mask selection rule may reveal more. Review before sharing.'],
+ own:['检查自己的表格','Check your table'],
+ format:['只用你有权处理的完整计数表，2–12 行、2–12 列，去掉合计。首格写 Group 或留空。!2 表示要保护的 2，*8 表示辅助遮盖的 8。可先输入纯数字，再点选要保护的格子。','Use your own complete table with 2–12 rows and columns. Omit totals. Start with Group or an empty corner. !2 protects a count of 2. *8 masks 8 as support. You can also mark plain counts after loading.'],
+ choose:['选择 UTF-8 文件，最多 64 KiB','Select a UTF-8 file, up to 64 KiB'],
+ csvlabel:['或在下方编辑完整数据（仅在本机处理）','Or edit the private input below (local only)'],
+ cancel:['取消','Cancel'],apply:['载入并检查','Load table'],
+ warn:['所有遮盖位置都写为 *。表内仍有公开值、名称、行合计和列合计。请检查名称及其他报表是否会泄露信息。请勿分享原始 CSV 或内部复核截图。','All masks use the same *. The draft includes labels, printed counts and totals. Check labels and other releases for disclosure. Keep your input and review screenshots private.'],
+ download:['下载草稿 CSV','Save draft CSV']
+};
+const errors={
+ label:['检查行列名称，不能有首尾空格、公式前缀、控制字符或超过 48 个字符。','Use labels of 1–48 characters, without edge spaces, formula prefixes or control characters.'],
+ number:['请输入 0 到 100000000 的十进制整数。不可留空或加前导零。标记后须保留原数。','Use integers from 0 to 100000000, without blanks or leading zeros. Keep the digits after any flag.'],
+ shape:['需要矩形数据，行列各 2–12 个，另加一行列名和一列行名。','Expected 2–12 rows and columns plus one header row and one label column.'],
+ duplicate:['同一方向的名称不能重复，也不能使用 Total、总计或合计。','Use unique labels on each axis. Total and its Chinese equivalents are reserved.'],
+ corner:['首格请留空，或写 Group、分组。','Leave the corner blank or use Group.'],
+ size:['文件过大。请使用不超过 64 KiB 的小表。','Use a file up to 64 KiB.'],
+ quote:['引号不成对，或单格中出现了换行。','Check quotes or embedded line breaks.'],
+ file:['无法读取，请检查文件是否以 UTF-8 编码。','Could not read file. Check UTF-8 encoding.']
+};
+const aNames=[['两组之间','The bridge'],['零值的限制','The zero trap'],['同时保护两格','Two targets'],['合计太小','A tiny total']];
+const ruleNames={
+ bridge:['两组之间的唯一连接','A single bridge'],zero:['零值切断了两条路','A cycle blocked by zeros'],
+ ceiling:['合计限定了范围','A ceiling from the totals'],narrow:['取值还不够多','A narrow range'],
+ varied:['可行的替代方案','Alternative tables'],unmarked:['还没选定检查对象','No targets selected']
+};
+const cnLabel={North:'北站',East:'东站',South:'南站',West:'西站',Paper:'纸张',Glass:'玻璃',Wood:'木料',Clay:'陶泥'};
+const labels={p:['保护','Protect'],x:['辅助遮盖','Also mask'],'.':['公开','Show']};
+const modeNames=[['原表与标记','Edit masks'],['遮盖预览','Masked view'],['最小值示例','Minimum'],['最大值示例','Maximum']];
+let base=examples[0], data=base, k=3, chosen=0, view=0, tool='x', historyStack=[], customData=null;
+let result, proposal, justAdded=[], version=0;
+function node(tag,txt,cls) {
+  const e=document.createElement(tag);
+  if(txt!=null)e.textContent=txt;
+  if(cls)e.className=cls;
+  return e;
+}
+function wipe(id) {const e=$(id);e.replaceChildren();return e;}
+function button(label,cls,cb,pressed) {
+  const b=node('button',label,cls);b.type='button';
+  if(pressed!==undefined)b.setAttribute('aria-pressed',String(pressed));
+  b.onclick=cb;return b;
+}
+function option(s,v){const a=node('option',s);a.value=v;return a;}
+const val=n=>n.toLocaleString(chinese?'zh-CN':'en-US');
+const name=s=>chinese&&data.id&&Object.hasOwn(cnLabel,s)?cnLabel[s]:s;
+const cell=(r,c)=>name(data.rows[r])+' · '+name(data.cols[c]);
+const range=(l,h)=>l===h?val(l):val(l)+'–'+val(h);
+const isOriginal=(id)=>base.id===id && data.mask.join('')===base.mask.join('');
+function icon(state){const sw=node('span',null,'swatch '+state);sw.setAttribute('aria-hidden','true');return sw;}
+function say(s=''){$('changes').textContent=s;}
+function recompute(pos) {
+  result=diagnose(data,k);
+  proposal=suggest(data,k);
+  const idx=pos?result.results.findIndex(b=>b.r===pos[0]&&b.c===pos[1]):-1;
+  const first=result.results.findIndex(b=>b.possibilities<k);
+  chosen=idx>=0?idx:Math.max(0,first);
+  if(!result.results.length && view>1)view=0;
+}
+function start(t) {
+  base=data=t;k=t.k||3;tool=t.mask.some(row=>row.includes('p'))?'x':'p';
+  chosen=0;historyStack=[];justAdded=[];view=0;say();recompute();draw();
+}
+function change(next,pos,added=[]) {
+  historyStack.push({data,chosen,justAdded}); if(historyStack.length>100)historyStack.shift();
+  data=next;justAdded=added;view=0;recompute(pos);say();draw();
+}
+function setView(index){view=index;renderGrid();}
+function renderGrid(){
+  const scroll=$('tableScroll'),prev=[scroll.scrollLeft,scroll.scrollTop];
+  const views=wipe('views');
+  modeNames.forEach((s,i)=>{
+    const b=button(tr(...s),'',()=>setView(i),view===i);
+    b.disabled=i>1&&!result.results.length;views.append(b);
+  });
+  const focus=result.results[chosen],witness=view<2?null:(view===2?focus.low:focus.high).witness;
+  $('tableTitle').textContent=data.id?tr('回收站材料登记 · 模拟数据','Recycling counts · synthetic'):tr('本地表格 · 内部复核','Local table · private review');
+  $('tableHint').textContent=view===0?
+    tr('点格子可修改标记。当前显示原数，请勿对外分享。','Click cells to change their masks. These are private counts.'):
+    view===1?tr('仅此表格模拟对外效果，侧栏仍含内部信息。','Only this grid previews the release. The review panel stays private.'):
+    tr('高亮格的值有变化。公开值和行列合计均保持不变。','Highlighted counts change. Printed counts and all totals stay fixed.');
+  const grid=wipe('grid'),header=grid.createTHead().insertRow();
+  grid.setAttribute('aria-label',$('tableTitle').textContent+' / '+tr(...modeNames[view]));
+  const total=tr('合计','Total');
+  for(const label of [tr('分组','Group'),...data.cols.map(name),total]) {
+    const th=node('th',label);th.scope='col';th.title=label;header.append(th);
+  }
+  header.firstChild.className='corner';
+  const body=grid.createTBody();
+  for(let i=0;i<data.rows.length;i++){
+    const row=body.insertRow(),label=node('th',name(data.rows[i]));label.title=label.textContent;label.scope='row';row.append(label);
+    data.values[i].forEach((x,j)=>{
+      const flag=data.mask[i][j],selected=focus&&focus.r===i&&focus.c===j;
+      const hidden=view===1 && flag!=='.',v=witness?witness[i][j]:x;
+      const delta=v-x;
+      const cls=hidden?'masked':(flag+(selected?' marked':'')+(delta?' move':''));
+      const action=()=>{
+        if(view!==0)return;
+        let updated=flag===tool?'.':tool;
+        const focusPos=updated==='p'?[i,j]:focus?[focus.r,focus.c]:null;
+        change(mark(data,[[i,j]],updated),focusPos);
+        const nt=$('grid').tBodies[0].rows[i].cells[j+1].firstChild;
+        nt.focus({preventScroll:true});
+      };
+      const b=button(hidden?'••':val(v),cls,action);
+      const info=hidden?tr('已遮盖','Masked'):val(v)+' / '+tr(...labels[flag]);
+      b.title=cell(i,j)+' · '+info;
+      b.setAttribute('aria-label',b.title);
+      b.setAttribute('aria-disabled',String(view!==0));
+      if(view!==0)b.tabIndex=-1;
+      if(delta)b.dataset.change=(delta>0?'+':'−')+val(Math.abs(delta));
+      row.insertCell().append(b);
+    });
+    row.append(node('td',val(result.sums.rows[i]),'total'));
+  }
+  const last=grid.createTFoot().insertRow(),th=node('th',total);th.scope='row';last.append(th);
+  for(const v of [...result.sums.cols,result.sums.total])last.append(node('td',val(v),'total'));
+  scroll.scrollTo(prev[0],prev[1]);
+  $('editor').hidden=view!==0;
+  const legend=wipe('legend'),tools=wipe('tools');
+  legend.hidden=view===0;
+  if(view===1)legend.append(node('span',tr('••  保护格和辅助格使用同一标记。','••  All masks look alike.')));
+  if(view>1){
+    const item=node('span',null,'item');item.append(icon('move'),tr('相对原表的变化','Change from original'));
+    legend.append(item,node('span',tr('同一格的两端分别可行。','Each endpoint is feasible on its own.')));
+  }
+  for (const flag of ['p','x','.']) {
+    const b=button(tr(...labels[flag]),'tool',()=>{tool=flag;renderGrid();},tool===flag);
+    b.prepend(icon(flag));tools.append(b);
+  }
+  $('editHint').textContent=tr('选一种标记再点表格。重复点击同一标记可取消。','Choose a brush, then a cell. Click a matching mask to remove it.');
+  const ns=data.mask.join('').split('x').length-1, np=result.results.length;
+  $('counts').textContent=tr('保护 '+np+' 格  ·  辅助遮盖 '+ns+' 格','Targets '+np+'  ·  Other masks '+ns);
+  $('undo').disabled=!historyStack.length;
+  $('export').disabled=result.outcome!=='varies';
+  $('export').title=$('export').disabled?tr('全部目标格通过所选数量检查后可导出。','Requires at least one target and the selected count for each.'):'';
+}
+function focusText(b){
+  return cell(b.r,b.c)+'   /   '+tr(val(b.possibilities)+' 种取值',val(b.possibilities)+' possible');
+}
+function rangeLine(container,b,d) {
+  const max=Math.min(result.sums.rows[b.r],result.sums.cols[b.c]);
+  const min=Math.max(0,result.sums.rows[b.r]+result.sums.cols[b.c]-result.sums.total);
+  const strip=node('div',null,'strip');
+  const bins=Math.min(28,max-min+1);
+  for(let i=0;i<bins;i++){
+    const lower=min+Math.floor(i*(max-min+1)/bins),upper=min+Math.floor((i+1)*(max-min+1)/bins)-1;
+    const dot=node('i',null,lower<=b.high.value&&upper>=b.low.value?'here':'');
+    dot.title=range(lower,upper);strip.append(dot);
+  }
+  strip.setAttribute('aria-hidden','true');
+  const endpoints=node('div',null,'rangefoot');
+  endpoints.append(node('span',val(min)),node('span',tr('仅看合计时的范围','Bounds from totals alone')),node('span',val(max)));
+  container.append(strip,endpoints);
+}
+function renderResult(){
+  const b=result.results[chosen],d=result.decisions[chosen];
+  const focus=wipe('focus'),summary=wipe('summary'),prop=wipe('proposal');
+  summary.className='';
+  const count=result.results.length, nf=result.failures.length;
+  if(count>1) {
+    focus.append(node('span',tr('未达标 '+nf+' / '+count+' · 选择要检查的格子',nf+' of '+count+' below target · inspect a cell')));
+    const s=node('select'); s.setAttribute('aria-label',tr('目标格','Target cell'));
+    result.results.forEach((x,i)=>s.append(option((x.possibilities<k?'! ':'✓ ')+focusText(x),i)));
+    s.value=chosen;s.onchange=()=>{chosen=Number(s.value);draw();};focus.append(s);
+  } else focus.append(node('strong',count?cell(b.r,b.c):tr('待标记','Select a target')));
+  if(!b) {
+    summary.className='unset';
+    summary.append(node('h3',tr('请先选出要保护的格子','Mark a count to protect')));
+    prop.append(node('p',tr('在原表选“保护”，再点一个或多个数。没有标记时无法判断。','In Edit masks, choose Protect and click one or more counts. With no targets, no check is possible.')));
+    prop.append(button(tr('开始标记','Mark cells'),'btn',()=>{tool='p';setView(0);}));
+    return;
+  }
+  const exact=b.possibilities===1,passes=b.possibilities>=k;
+  const title=exact?tr('仍能算出原数','Exactly recoverable'):passes?tr('本格达到所选数量','Meets the selected count'):tr('取值少于目标','Too few possible values');
+  summary.className=passes?'ok':exact?'':'mild';
+  const line=node('div',null,'scoreline');line.append(node('span',passes?'✓':'!','signal'),node('strong',title));summary.append(line);
+  const value=node('div',null,'val'),r=range(b.low.value,b.high.value);
+  value.append(node('b',r,r.length>9?'long':''),node('span',tr('共 '+val(b.possibilities)+' 种可能',val(b.possibilities)+(exact?' possible value':' possible values'))));
+  summary.append(value);
+  rangeLine(summary,b,d);
+  const text={
+    bridge:tr('两组遮盖格只在这一个位置相连。把相关行、列的剩余计数相减，就能算出它。','This cell is the only link between two groups. Subtract their remaining column counts from the remaining row counts.'),
+    zero:tr('替换方案需要从数量为零的格子里再减去一些。两个方向都行不通。','A change in either direction would drive a zero below zero, even though the masked cells form a loop.'),
+    ceiling:tr('只看公开合计，这一格也最多有 '+d.ceiling+' 种可能。','Even hiding every body cell leaves at most '+d.ceiling+' possible values.'),
+    narrow:tr('仍有多个解，但少于你设置的 '+k+' 种。','The count can vary but has fewer than '+k+' possible values.'),
+    varied:tr('从最小值到最大值，每个整数都符合当前公开信息。请分别看两端的完整示例。','Every integer in this range fits the visible counts and totals. Compare the two endpoint tables.')
+  };
+  if(isOriginal('bridge'))text.bridge=tr('北站和东站遮住了 31 件。纸张和玻璃两列遮住了 29 件。两者相差的 2 件只能是东站木料。','North and East hide 31 items. Paper and Glass hide 29. The difference of 2 must be East Wood.');
+  summary.append(node('p',text[d.rule]));
+  const status=proposal.status;
+  if(status==='found'){
+    const n=proposal.added.length;
+    const places=proposal.added.map(([i,j])=>cell(i,j)).join(chinese?'、':' / ');
+    prop.append(node('h3',tr('再遮 '+n+' 格可以达标','One option for the whole table')));
+    prop.append(node('p',places));
+    const predicted=proposal.after.results[chosen];
+    if(predicted)prop.append(node('p',tr('选中格的范围将变为 ','Selected range would be ')+range(predicted.low.value,predicted.high.value)));
+    prop.append(button(tr('试用方案  →','Try '+n+' extra mask'+(n>1?'s':'')+'  →'),'btn',()=>{
+      const add=proposal.added;
+      change(mark(data,add,'x'),[b.r,b.c],add);
+      say(tr('已增加辅助遮盖，可撤销。','Extra masks applied. Undo to compare.')+'  '+places);
+    }));
+  } else if(status==='already'){
+    prop.append(node('h3',tr('所有目标格均达到所选数量','Every target meets this threshold')));
+    prop.append(node('p',tr('仅供复核。还要检查其他已发报表、外部约束和分组名称。','Check prior releases, external constraints and labels before sharing.')));
+    prop.append(button(tr('对比最小值与最大值  →','Compare endpoint tables  →'),'btn',()=>{setView(view===2?3:2);$('grid').scrollIntoView({block:'nearest'});}));
+  } else {
+    const title=status==='margins'?tr('需要调整合计或分组','Revisit groups or margins'):status==='limit'?tr('本次搜索已达上限','Search budget reached'):tr('再遮一两格仍不够','No one- or two-mask fix');
+    const desc=status==='margins'?cell(...proposal.at)+tr(' 受行列合计限制，继续遮格也无效。请考虑合并类别。',' cannot meet the goal under these totals. Consider regrouping.'):status==='limit'?tr('还没查完所有组合，不能断定无解。可以手动增补遮盖。','Some combinations remain unchecked. You can mask more cells by hand.'):tr('可以手动遮盖更多格，或重新设计分组。','Try more masks manually, or regroup the data.');
+    prop.append(node('h3',title),node('p',desc));
+  }
+}
+function renderNotes() {
+  const b=result.results[chosen],d=result.decisions[chosen],rule=d.rule;
+  $('ruleBadge').textContent=rule.toUpperCase();
+  const box=wipe('math');
+  box.append(node('h3',tr(...ruleNames[rule])));
+  if(b){
+    if(d.proof){
+      const p=d.proof, list=xs=>xs.length?xs.join(chinese?'、':', '):tr('无','none');
+      const rr=p.rows.map(i=>name(data.rows[i])), cc=p.cols.map(j=>name(data.cols[j]));
+      box.append(node('p',tr('暂时去掉目标格，看从它所在行沿遮盖格能连接到哪些行列。把这些行列的合计分别减去已公开的数。','Set the target aside. Starting at its row, follow the other masks. Subtract the printed counts from the totals for the rows and columns you reach.')));
+      box.append(node('code',tr('行  ','Rows  ')+list(rr)+'\n'+val(p.rowSum)+' − '+val(p.printedRows)+' = '+val(p.rowSum-p.printedRows)+'\n'+
+        tr('列  ','Columns  ')+list(cc)+'\n'+val(p.colSum)+' − '+val(p.printedCols)+' = '+val(p.colSum-p.printedCols)+'\n\n'+
+        cell(b.r,b.c)+'  =  '+val(p.rowSum-p.printedRows)+' − '+val(p.colSum-p.printedCols)+'  =  '+val(p.value)));
+      box.append(node('p',tr('相减时，组内每个遮盖数都抵消了，只剩目标格。','Every internal mask cancels in the subtraction. Only the target remains.')));
+    }
+    const a=data.values[b.r][b.c];
+    box.append(node('p',tr('原数为 '+val(a)+'，最多可减 '+val(a-b.low.value)+'，最多可增 '+val(b.high.value-a)+'。','Original '+val(a)+'. Largest decrease '+val(a-b.low.value)+'. Largest increase '+val(b.high.value-a)+'.')));
+    box.append(node('p',tr('在最小值和最大值示例中，逐格对照所有公开数，再加一次各行各列。两张表分别说明两个端点都能达到。','Compare printed counts and recompute the margins on the Minimum and Maximum tabs. The two complete tables witness the endpoints.')));
+    box.append(node('p',tr('每次改一个数，都得在别处补回来。程序把这些调整写成整数网络流，再独立核对两端的表和限制流量的割。不同保护格的端点不一定能同时达到。','A changed count must be balanced elsewhere. Integer flows encode those shifts. A separate checker verifies each endpoint table and a cut bounding the shift. Endpoints for different cells may not coexist.')));
+  } else box.append(node('p',tr('选定一个要保护的数，才能计算取值范围。','Select a target before computing a range.')));
+  const ev=wipe('knolo'),rec=REFERENCE.records.find(x=>x.rule===rule);
+  ev.append(node('h3',tr('参考规则','Reference rule')+' · '+rec.card));
+  ev.append(node('p',tr('页面按当前判断选取参考卡片。下列回执来自固定的公开示例，证明当时查询了哪条规则。你的表格留在浏览器里，回执没有验证你的数据。','This page selects a rule for the current diagnosis. The saved receipt identifies a reference query, not the correctness of this table. Your counts stay in the browser.')));
+  ev.append(node('code',rec.query+'\n'+rec.receiptId+'\n'+REFERENCE.pin.stateRoot));
+  const parts=REFERENCE.cards[rule].split(/\n\n+/);
+  ev.append(node('h3',tr('英文规则卡原文 · ','')+parts[0].replace(/^# /,'')));
+  for(const paragraph of parts.slice(1))ev.append(node('p',paragraph));
+  ev.append(node('p',tr('在源码包中运行 npm run verify 可离线重放已存回执，需先安装锁定的依赖。','After installing the locked dependencies, use npm run verify in the source package to replay the stored receipts offline.')));
+}
+function draw() {
+  document.documentElement.lang=chinese?'zh-CN':'en';
+  document.title=tr('合计泄露检查','Table disclosure review')+' · Margin Check';
+  document.querySelectorAll('[data-l]').forEach(e=>e.textContent=tr(...words[e.dataset.l]));
+  $('language').textContent=tr('EN','中文');
+  document.querySelectorAll('[data-close].close').forEach(b=>b.setAttribute('aria-label',tr('关闭','Close')));
+  const picks=wipe('picks');
+  for(let i=0;i<examples.length;i++){
+    const bt=button(tr(...aNames[i]),'',()=>start(examples[i]),base.id===examples[i].id);
+    bt.prepend(node('span','0'+(i+1),'mono'));picks.append(bt);
+  }
+  if(customData)picks.append(button(tr('我的表格','My table'),'',()=>start(customData),base===customData));
+  $('goal').value=String(k);
+  renderGrid();renderResult();renderNotes();
+}
+for(let i=2;i<=50;i++)$('goal').append(option(i,i));
+$('goal').onchange=()=>{
+  const b=result.results[chosen]; k=Number($('goal').value);recompute(b&&[b.r,b.c]);say();draw();
+};
+$('undo').onclick=()=>{
+  if(!historyStack.length)return;
+  const before=historyStack.pop();
+  data=before.data;justAdded=before.justAdded;view=0;recompute();chosen=before.chosen;say();draw();
+};
+$('reset').onclick=()=>start(base);
+$('language').onclick=()=>{chinese=!chinese;say();draw();};
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+$('custom').onclick=()=>{
+  $('csv').value=sourceCSV(data);$('file').value='';$('error').textContent='';
+  $('importDialog').showModal();
+};
+$('importDialog').onclose=()=>{version++;$('file').value='';$('csv').value='';$('take').disabled=false;};
+$('file').onchange=async e=>{
+  const token=++version,file=e.target.files[0]; if(!file)return;
+  $('take').disabled=true;$('error').textContent='';$('csv').value='';
+  try{
+    if(file.size>65536)throw new Error('size');
+    const contents=new TextDecoder('utf-8',{fatal:true}).decode(await file.arrayBuffer());
+    if(version===token)$('csv').value=contents;
+  } catch(err){if(version===token)$('error').textContent=tr(...(errors[err.message]||errors.file));}
+  finally{if(version===token)$('take').disabled=false;}
+};
+$('take').onclick=()=>{
+  try {
+    const s=$('csv').value;
+    if(new TextEncoder().encode(s).length>65536)throw new Error('size');
+    const doc=parseCSV(s);
+    customData=doc;start(doc);$('importDialog').close();
+  }catch(err){$('error').textContent=tr(...(errors[err.message]||errors.file));}
+};
+$('export').onclick=()=>{
+  $('preview').textContent=draftCSV(data,k);
+  $('exportDialog').showModal();
+};
+$('save').onclick=()=>{
+  const raw=draftCSV(data,k);
+  const url=URL.createObjectURL(new Blob([raw],{type:'text/csv;charset=utf-8'}));
+  const a=node('a'); a.href=url;a.download='masked-draft.csv';document.body.append(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),30000);
+  $('exportDialog').close();
+};
+$('exportDialog').onclose=()=>{$('preview').textContent='';};
+$('help').onclick=()=>{
+  const container=wipe('instructions');
+  const lines=chinese?[
+   ['1  在原表标记','橙色是要检查的格子，斜纹是一起遮住的辅助格。选择“公开”可去掉遮盖。保留原数，用来核对合计。'],
+   ['2  逐格看取值','设定每个目标格至少应有多少个可能的整数值。默认的 3 只作演示。检查所有公开数和全部行列合计不变时，每个格子能取哪些值。'],
+   ['3  试用方案再复核','按行优先的顺序查找增加一格、两格的方案，最多计算 4,000 次目标格范围。先试新增数量少的。可撤销，也可手动改标记。切换案例会重置当前修改。'],
+   ['适用范围','仅限完整、互斥分组的非负整数表，且所有行列合计均公开。不能判断多表联结、阈值规则、已知空格、四舍五入或跨期推断。这里只测可行值个数，不提供隐私合规结论。'],
+   ['数据留在本机','本文件没有联网功能，不写入浏览器存储。不要公开原表、验证示例或此页的截图。需要分享时，先看遮盖草稿，再检查标签和关联报表。']
+  ]:[
+   ['1  Mark the private table','Orange cells are the targets. Hatched cells are also masked. Choose Show to remove masks. Retain the true counts for all cells.'],
+   ['2  Review each target','Set a minimum number of possible integers per target. Three is an example. All printed counts and both margins stay fixed.'],
+   ['3  Compare before release','The search tries one extra mask, then pairs, in row-major order. It stops after 4,000 target evaluations. Use Undo to compare or edit by hand. Changing examples resets edits.'],
+   ['Scope','One complete, nonnegative integer table with disjoint groups and all row and column totals public. External knowledge, known zeros, rounding, selection rules, linked or earlier releases are outside the model. This is not a privacy certification.'],
+   ['Local by design','No networking or browser storage. Keep private inputs, witnesses and review screenshots to yourself. Check the draft and labels before sharing.']
+  ];
+  for(const [h,p] of lines)container.append(node('h3',h),node('p',p));
+  $('helpDialog').showModal();
+};
+start(examples[0]);
+
+})();</script>
+</body>
+</html>

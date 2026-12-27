@@ -1,0 +1,25 @@
+{
+  "name": "margin-check",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Check whether masked cell counts in one two-way table remain ambiguous under its published margins.",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/model.test.mjs",
+    "build": "node scripts/site.mjs",
+    "evidence": "node scripts/knolo.mjs build",
+    "verify": "node scripts/knolo.mjs verify",
+    "demo": "node scripts/demo.mjs",
+    "rebuild": "node scripts/knolo.mjs rebuild",
+    "review": "node scripts/knolo.mjs review"
+  },
+  "devDependencies": {
+    "@knolo/box": "0.1.2",
+    "@knolo/cli": "6.2.11",
+    "@knolo/mcp": "0.2.4"
+  }
+}
