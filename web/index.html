@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="__LANG__">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="color-scheme" content="light">
+<title>Margin Check</title>
+<style>/*CSS*/</style>
+</head>
+<body>
+  <header class="bar">
+    <div class="wrap head">
+      <div class="brand">
+        <svg width="31" height="31" viewBox="0 0 34 34" aria-hidden="true" fill="currentColor">
+          <path d="M1 1h9v9H1zm12 0h9v9h-9zm12 0h8v9h-8zM1 13h9v9H1zm0 12h9v8H1zM13 25h9v8h-9z"/>
+          <path d="M14 13h19v20h-8V22H14z" fill="#e56843"/>
+        </svg>
+        <span>Margin Check</span>
+      </div>
+      <nav>
+        <span class="local"><i></i><span data-l="local"></span></span>
+        <button id="help" class="plain" data-l="help"></button>
+        <button id="language" class="plain lang"></button>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="intro">
+      <div><h1 data-l="heading"></h1><p data-l="sub"></p></div>
+      <button class="btn ink" id="custom"><svg width="17" height="17" viewBox="0 0 18 18" stroke="currentColor" fill="none" stroke-width="1.6" aria-hidden="true"><path d="M9 12V2m-4 4 4-4 4 4M2 11v4h14v-4"/></svg><span data-l="custom"></span></button>
+    </div>
+    <div class="picks" id="picks"></div>
+    <div class="desk">
+      <section class="left">
+        <div class="titleline"><h2 id="tableTitle"></h2><div id="edit-actions"><button class="plain" id="undo" data-l="undo"></button><button id="reset" class="plain" data-l="reset"></button></div></div>
+        <div id="views" class="segments"></div>
+        <p id="tableHint"></p>
+        <div id="tableScroll" class="scroll" tabindex="0"><table id="grid"></table></div>
+        <div id="legend"></div>
+        <div class="editor" id="editor">
+          <div id="tools"></div>
+          <div id="editHint"></div>
+        </div>
+        <div class="tablefoot">
+          <span id="counts"></span>
+          <button class="textbtn" id="export" data-l="export" disabled></button>
+        </div>
+      </section>
+      <section class="review">
+        <div class="review-top"><h2 data-l="review"></h2>
+          <label class="threshold"><span data-l="goal"></span><select id="goal"></select></label>
+        </div>
+        <div id="focus"></div>
+        <div id="summary" aria-live="polite" aria-atomic="true"></div>
+        <div id="proposal"></div>
+      </section>
+    </div>
+    <div id="changes" role="status" aria-live="polite"></div>
+    <div id="notes">
+      <details id="why">
+        <summary><span data-l="why"></span><span class="mono" id="ruleBadge"></span></summary>
+        <div id="math"></div>
+      </details>
+      <details id="verification">
+        <summary><span data-l="verification"></span><span class="mono">KNOLO / V5</span></summary>
+        <div id="knolo"></div>
+      </details>
+    </div>
+    <footer><span data-l="limit"></span><b>Margin Check &nbsp; 1.0</b></footer>
+  </main>
+  <dialog id="importDialog">
+    <div class="dialoghead"><h2 data-l="own"></h2><button class="close" data-close>×</button></div>
+    <p data-l="format"></p>
+    <label class="load"><span data-l="choose"></span><input id="file" type="file" accept=".csv,text/csv"></label>
+    <label for="csv" class="code-label" data-l="csvlabel"></label>
+    <textarea id="csv" rows="8" cols="38" spellcheck="false" autocomplete="off" autocapitalize="none"></textarea>
+    <p id="error" role="alert"></p>
+    <div class="end"><button class="plain" data-close data-l="cancel"></button><button class="btn ink" id="take" data-l="apply"></button></div>
+  </dialog>
+  <dialog id="helpDialog">
+    <div class="dialoghead"><h2 data-l="help"></h2><button class="close" data-close>×</button></div>
+    <div id="instructions"></div>
+  </dialog>
+  <dialog id="exportDialog">
+    <div class="dialoghead"><h2 data-l="export"></h2><button class="close" data-close>×</button></div>
+    <p data-l="warn"></p>
+    <pre id="preview"></pre>
+    <div class="end"><button class="plain" data-close data-l="cancel"></button><button class="btn ink" id="save" data-l="download"></button></div>
+  </dialog>
+<script>/*SCRIPT*/</script>
+</body>
+</html>
