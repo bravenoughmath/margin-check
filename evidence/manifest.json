@@ -1,0 +1,54 @@
+{
+  "records": [
+    {
+      "rule": "bridge",
+      "query": "bridge subtotal cancellation",
+      "card": "bridge.md",
+      "hitCount": 1,
+      "objectId": "sha256-c9fac5cff9071a25c2375db602beb35046da7717fa45ad261e5871a3c6f1be60",
+      "receiptId": "qr_c023d79c916c47bcaf1e89d3"
+    },
+    {
+      "rule": "zero",
+      "query": "cycle blocked zeros",
+      "card": "zero.md",
+      "hitCount": 1,
+      "objectId": "sha256-dd3b7e49e6353ca21fa50bc4f99a0fccd40d80dfe075c76b1d2f6b226ee4a209",
+      "receiptId": "qr_fc77e59858e84748bd14837f"
+    },
+    {
+      "rule": "ceiling",
+      "query": "fixed margins ceiling",
+      "card": "ceiling.md",
+      "hitCount": 1,
+      "objectId": "sha256-d3a0c1cd711411462b22d69e9f2535a5f71dee949f0acaebbabc941dc895fe32",
+      "receiptId": "qr_5c71562880ba424eaebef306"
+    },
+    {
+      "rule": "narrow",
+      "query": "narrow interval threshold",
+      "card": "narrow.md",
+      "hitCount": 1,
+      "objectId": "sha256-81a5b7c93cec3f0ff932d4dbdc9dc93446241be164b553d7764580b95531c2c6",
+      "receiptId": "qr_443cad0430b14c95addcd0fe"
+    },
+    {
+      "rule": "varied",
+      "query": "alternative integer witnesses",
+      "card": "varied.md",
+      "hitCount": 1,
+      "objectId": "sha256-9be8d1c33c4c104abf391071b3fbb6a9991e1c6b81df7b6f5e7fc8032278b16c",
+      "receiptId": "qr_87b2d612fe76403b931eda96"
+    },
+    {
+      "rule": "unmarked",
+      "query": "unmarked review scope",
+      "card": "unmarked.md",
+      "hitCount": 1,
+      "objectId": "sha256-4f418e588685adac93a78245e985438ec495489af4375208263644b4cd13c8bd",
+      "receiptId": "qr_72289332192546fba79ada3b"
+    }
+  ],
+  "accepted": 8,
+  "refused": 40
+}
